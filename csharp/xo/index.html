@@ -1,0 +1,595 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="uk"><head>
+  
+  <meta content="text/html; charset=windows-1251" http-equiv="content-type">
+  <title>Проект "Хрестики-нулики" (С#)</title>
+
+  
+</head><body>
+<h3>Пилипчук О.П., вчитель інформатики Гаврилівської ЗОШ
+Теофіпольського
+району Хмельницької області</h3>
+
+<h1>Проект "Хрестики-нулики" (С#)</h1>
+
+<em><span style="font-weight: normal;"></span></em><strong>Завдання</strong>.
+Розробити програму для гри з комп’ютером у хрестики-нулики.<br>
+
+<h3>Детальний опис функціонування проекту</h3>
+
+<ol>
+
+  <li>Зовнішній вигляд вікна програми показаний на малюнках: <br>
+    <table style="text-align: left; width: 100%; margin-left: auto; margin-right: auto;" border="0" cellpadding="2" cellspacing="2">
+      <tbody>
+        <tr>
+          <td style="vertical-align: top; text-align: center;"><img style="width: 294px; height: 385px;" alt="" src="1.gif"><br>
+          <em>На початку гри</em></td>
+          <td style="vertical-align: top; text-align: center;"><img style="width: 294px; height: 385px;" alt="" src="2.gif"><br>
+          <em>У процесі гри</em></td>
+        </tr>
+      </tbody>
+    </table>
+  </li>
+  <li>Після запуску людина розпочинає гру клацанням
+однієї з ігрових кнопок.<br>
+  </li>
+  <li>Людина грає хрестиками, а комп’ютер – нуликами.<br>
+  </li>
+  <li>Комп’ютер коректно відповідає на ходи людини.<br>
+  </li>
+  <li>На клацання кнопки з позначкою комп’ютер не реагує.<br>
+  </li>
+  <li>У випадку виграшу одного з партнерів:</li>
+</ol>
+
+<ul>
+
+  <li>невикористані кнопки блокуються, тобто перестають
+реагувати на клацання;</li>
+  <li>у відповідному написі відображається поновлене
+значення лічильника перемог для гравця;</li>
+  <li>після клацання кнопки «Почати» ігрове поле
+очищається і програма стає готова для нової гри.<br>
+  </li>
+</ul>
+
+<h3>План розробки</h3>
+
+<ol>
+
+  <li>Розробити клас <em>GameButton</em> – нащадок класу <em>Button</em>.</li>
+  <li>Розробити клас <em>Pole</em> – компонент користувача, який,
+зокрема, генерує подію «Хтось виграв».</li>
+  <li>На формі розмістити компонент <em>Pole</em> та інші компоненти і
+забезпечити їх взаємодію.</li>
+</ol>
+
+<ol>
+
+</ol>
+
+<h3>Приклад програмного коду</h3>
+
+1.&nbsp;&nbsp;&nbsp; Клас <em>GameButton</em> – ігрова кнопка.<br>
+
+<p>Розпочнемо з розробки компоненту <em>GameButton</em> (ігрова
+кнопка), 9 екземплярів якого складатимуть поле для гри. Клас <em>GameButton</em>
+буде спадкоємцем класу <em>Button</em> (кнопка), тому що саме
+компонент <em>Button</em> має потрібний для нас базовий набір
+властивостей, методів та подій:</p>
+
+<code>&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; class <span style="font-weight: bold;">GameButton</span> : Button<br>
+&nbsp;&nbsp;&nbsp; {</code><br>
+
+<p>Поле <em>Text</em> буде використовуватись для виведення на кнопку
+позначки «Х» або «0». Додамо три поля логічного типу, значення яких
+описуватимуть стан кнопки: <em>IsClear</em>, <em>IsCross</em>, <em>IsZero</em>.
+Їх призначення зрозуміле з таблиці:</p>
+
+<br>
+
+<table style="text-align: left; width: 100%;" border="1" cellpadding="2" cellspacing="2">
+
+  <tbody>
+    <tr>
+      <th colspan="1" rowspan="2" style="vertical-align: top; text-align: center;"><span style="font-size: 10pt; font-family: &quot;Times New Roman&quot;;" lang="UK"></span>Поле<br>
+      </th>
+      <th colspan="2" rowspan="1" style="vertical-align: top; text-align: center;">Про що
+сигналізує?<br>
+      </th>
+      <th colspan="1" rowspan="2" style="vertical-align: top; text-align: center;">Примітка<br>
+      </th>
+    </tr>
+    <tr>
+      <td style="vertical-align: top; text-align: center;"><em><span style="font-size: 10pt; font-family: &quot;Times New Roman&quot;;" lang="EN-US"></span>True<br>
+      </em> </td>
+      <td style="vertical-align: top; text-align: center;"><em>False<br>
+      </em> </td>
+    </tr>
+    <tr>
+      <td style="vertical-align: top; text-align: center;"><em>IsClear<br>
+      </em> </td>
+      <td style="vertical-align: top;">Кнопка «чиста»<br>
+      </td>
+      <td style="vertical-align: top;">На кнопці є позначка<br>
+      </td>
+      <td style="vertical-align: top;">Потрібне для прийняття рішення,
+чи має кнопка реагувати на клацання<br>
+      </td>
+    </tr>
+    <tr>
+      <td style="vertical-align: top; text-align: center;"><em>IsCross<br>
+      </em> </td>
+      <td style="vertical-align: top;">На кнопці є хрестик<br>
+      </td>
+      <td style="vertical-align: top;">На кнопці не хрестик<br>
+      </td>
+      <td colspan="1" rowspan="2" style="vertical-align: top;">Потрібне
+для аналізу стану ігрового поля після ходу гравця та для вибору
+найкращого ходу комп’ютером<br>
+      </td>
+    </tr>
+    <tr>
+      <td style="vertical-align: top; text-align: center;"><em>IsZero<br>
+      </em> </td>
+      <td style="vertical-align: top;">На кнопці є нулик<br>
+      </td>
+      <td style="vertical-align: top;">На кнопці не нулик<br>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<br>
+
+<code>public bool <span style="font-weight: bold;">IsClear</span>,
+//прапорець «Кнопка чиста»<br>
+&nbsp;&nbsp;&nbsp; <span style="font-weight: bold;">IsCross</span>,
+//прапорець «Кнопка з хрестиком»<br>
+&nbsp;&nbsp;&nbsp; <span style="font-weight: bold;">IsZero</span>;&nbsp;
+//прапорець «Кнопка з нуликом»</code><br>
+
+<p>Новостворена кнопка не повинна містити позначки (<em>Text="";</em>).
+Також при створенні кнопки треба налаштувати деякі її властивості
+(розмір шрифту, значення згаданих логічних полів). Тому створимо для
+неї конструктор такого вигляду:</p>
+
+<code>public <span style="font-weight: bold;">GameButton</span>()&nbsp;
+//конструктор<br>
+{<br>
+&nbsp;&nbsp;&nbsp; Text="";<br>
+&nbsp;&nbsp;&nbsp; Font = new Font(Font.Name, 30, Font.Style);<br>
+&nbsp;&nbsp;&nbsp; IsClear=true;<br>
+&nbsp;&nbsp;&nbsp; IsCross=IsZero=false;<br>
+}</code><br>
+
+<p>Метод <em>SetCross</em> компоненту <em>GameButton</em> призначений
+для того, щоб у процесі гри поставити на кнопці позначкук-хрестик. При
+цьому відповідно мають змінитися поля <em>IsClear</em>, <em>IsCross</em>,
+<em>IsZero</em>:</p>
+
+<code>&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; public void <span style="font-weight: bold;">SetCross</span>()//Метод «Поставити хрестик»<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; {<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; Text="X"; <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; IsCross=true;
+IsClear=IsZero=false;<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }</code><br>
+
+<p>Аналогічно напишемо й метод <em>SetNull</em> для встановлення
+нулика:</p>
+
+<code>&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; public void <span style="font-weight: bold;">SetNull</span>()//Метод «Поставити нулик»<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; {<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; Text="O";<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+IsClear=IsCross=false; IsZero=true;<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }</code><br>
+
+<p>Для початку нової гри потрібно буде стирати позначки з кнопок, тому
+додамо метод <em>SetClear</em>:</p>
+
+<code>&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; public void <span style="font-weight: bold;">SetClear</span>()//Метод «Зробити чистою»<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; {<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; Text="";<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; IsClear=true;
+IsCross=IsZero=false;<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp; }</code><br>
+
+<p>2.&nbsp;&nbsp;&nbsp; Клас <em>Pole</em> – ігрове поле з 9 кнопок.</p>
+
+<code>public partial class <span style="font-weight: bold;">Pole</span>
+: UserControl<br>
+{<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; <span style="font-weight: bold;">GameButton</span>[,]
+P = new GameButton [3,3];&nbsp;&nbsp; //Ігрове поле з кнопок<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; public event <span style="font-weight: bold;">FinishEventHandler</span> <span style="font-weight: bold;">OnFinish</span>; //Подія "Хтось виграв"<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; bool
+active=true;&nbsp;&nbsp;&nbsp; //Прапорець "Чи реагувати на кнопки?"<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; int Moves=0;&nbsp;&nbsp;&nbsp;
+//Лічильник ходів на випадок "нічиєї"<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; public <span style="font-weight: bold;">Pole</span>()<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; {<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; InitializeComponent();<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; this.ClientSizeChanged +=new
+EventHandler(PoleClientSizeChanged);<br>
+<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; //Створення
+кнопок<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; for (int r=0;
+r&lt;3; r++)<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; for (int c=0; c&lt;3; c++)<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; {<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; P[r,c]=new GameButton ();<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; P[r,c].Parent = this;<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; P[r,c].Click += new EventHandler(GameButtonClick);<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; void <span style="font-weight: bold;">Control</span>() //перевірка, чи раптом
+хтось не виграв. Якщо виграв <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; //- генерується подія OnFinish і
+передається символ-переможець<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; {<br>
+if ( P[0,0].IsCross &amp;&amp; P[0,1].IsCross &amp;&amp; P[0,2].IsCross
+|| P[1,0].IsCross &amp;&amp; P[1,1].IsCross &amp;&amp; P[1,2].IsCross
+||&nbsp;&nbsp;&nbsp; P[2,0].IsCross &amp;&amp; P[2,1].IsCross
+&amp;&amp; P[2,2].IsCross ||&nbsp;&nbsp; P[0,0].IsCross
+&amp;&amp; P[1,0].IsCross &amp;&amp; P[2,0].IsCross
+||&nbsp;&nbsp;&nbsp; P[0,1].IsCross &amp;&amp; P[1,1].IsCross
+&amp;&amp; P[2,1].IsCross ||&nbsp;&nbsp;&nbsp; P[0,2].IsCross
+&amp;&amp; P[1,2].IsCross &amp;&amp; P[2,2].IsCross
+||&nbsp;&nbsp;&nbsp; P[0,0].IsCross &amp;&amp; P[1,1].IsCross
+&amp;&amp; P[2,2].IsCross ||&nbsp;&nbsp;&nbsp; P[0,2].IsCross
+&amp;&amp; P[1,1].IsCross &amp;&amp; P[2,0].IsCross) <br>
+{active=false; <br>
+&nbsp;&nbsp;&nbsp; if (OnFinish != null) OnFinish ('X');<br>
+}<br>
+if ( P[0,0].IsZero &amp;&amp; P[0,1].IsZero &amp;&amp; P[0,2].IsZero ||
+P[1,0].IsZero &amp;&amp; P[1,1].IsZero &amp;&amp; P[1,2].IsZero ||
+P[2,0].IsZero &amp;&amp; P[2,1].IsZero &amp;&amp; P[2,2].IsZero ||
+P[0,0].IsZero &amp;&amp; P[1,0].IsZero &amp;&amp; P[2,0].IsZero ||
+P[0,1].IsZero &amp;&amp; P[1,1].IsZero &amp;&amp; P[2,1].IsZero ||
+P[0,2].IsZero &amp;&amp; P[1,2].IsZero &amp;&amp; P[2,2].IsZero ||
+P[0,0].IsZero &amp;&amp; P[1,1].IsZero &amp;&amp; P[2,2].IsZero ||
+P[0,2].IsZero &amp;&amp; P[1,1].IsZero &amp;&amp; P[2,0].IsZero)<br>
+{active=false; <br>
+&nbsp;&nbsp;&nbsp; if (OnFinish != null) OnFinish ('O');}<br>
+}<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; <br>
+void <span style="font-weight: bold;">PoleClientSizeChanged</span>(object
+sender, EventArgs e)<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; {<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; //Підгонка розмірів та розміщення
+кнопок на полі<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; for (int r=0;
+r&lt;3; r++)<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; for (int c=0; c&lt;3; c++)<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; {<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; P[r,c].Width = ClientRectangle.Width/3;<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; P[r,c].Height = ClientRectangle.Height/3;<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; P[r,c].Left = c*P[r,c].Width;<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; P[r,c].Top = r*P[r,c].Height;<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
+<br>
+public void <span style="font-weight: bold;">Clear</span>()
+//Підготовка до нової партії<br>
+{<br>
+&nbsp;&nbsp;&nbsp; for (int r=0; r&lt;3; r++)<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; for (int c=0; c&lt;3; c++)<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+P[r,c].SetClear();<br>
+&nbsp;&nbsp;&nbsp; active=true; Moves=0;<br>
+}<br>
+<br>
+void <span style="font-weight: bold;">GameButtonClick</span>(object
+sender, EventArgs e)<br>
+{<br>
+&nbsp;&nbsp;&nbsp; if ((sender as GameButton).IsClear)<br>
+&nbsp;&nbsp;&nbsp; if (active) //Якщо партія не закінчена<br>
+&nbsp;&nbsp;&nbsp; {<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; (sender as
+GameButton).SetCross(); //ставимо на <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; //кнопці хрестик<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; Control();
+//Перевірити, чи не переміг <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; //той, хто
+клацав<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; if
+(++Moves&gt;8) active=false;//Якщо останній <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; //хід - блокуємо поле<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; if (active)
+&nbsp;&nbsp;&nbsp; //Якщо потрібна відповідь <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; //комп'ютера<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; { int kh=0,
+nr=0, ns=0;<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; //Пошук виграшного ходу для нуликів<br>
+&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; for (int r=0; r&lt;3; r++)<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; for (int s=0;
+s&lt;3; s++)<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; if (P[r,s].IsClear)<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; { //перевірка у стовпці<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; if (kh!=2) <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; { kh=0; for (int rr=0; rr&lt;3; rr++)<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; if
+(P[rr,s].IsZero)<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; { kh++; <br>
+if (kh==2) { ns=s; nr=r; }<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;
+//перевірка у рядку<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; if (kh!=2) <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; { kh=0; <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; for (int ss=0; ss&lt;3; ss++) <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; if (P[r,ss].IsZero)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; { kh++; <br>
+if (kh==2) { ns=s; nr=r; } <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; //перевірка у діагоналі 1<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; if ((kh!=2) &amp;&amp; (r==s)) <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; { kh=0; <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; for (int ss=0; ss&lt;3; ss++) <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; if (P[ss,ss].IsZero)<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; { kh++; <br>
+if (kh==2) { ns=s; nr=r; } <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; //перевірка у діагоналі 2<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; if ((kh!=2) &amp;&amp; (r==2-s)) <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; { kh=0; <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; for (int ss=0; ss&lt;3; ss++) <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; if (P[ss,2-ss].IsZero)<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; { kh++; <br>
+if (kh==2) { ns=s; nr=r; } <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; }<br>
+if (kh!=2) //Якщо нулики не виграють цим ходом, то<br>
+//пошук виграшного ходу хрестиків, щоб не програти<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; for (int r=0; r&lt;3; r++)<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; for (int s=0; s&lt;3; s++)<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; if
+(P[r,s].IsClear)<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; { //перевірка
+у стовпці<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; if (kh!=2) <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; { kh=0; <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; for (int rr=0;
+rr&lt;3; rr++) <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; if (P[rr,s].IsCross)<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; { kh++; <br>
+if (kh==2) { ns=s; nr=r; } <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;
+//перевірка у рядку<br>
+&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; if (kh!=2) <br>
+&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; { kh=0; <br>
+&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; for (int ss=0; ss&lt;3; ss++) <br>
+&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; if
+(P[r,ss].IsCross)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; { kh++; <br>
+if (kh==2) { ns=s; nr=r; } <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; //перевірка у діагоналі 1<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; if ((kh!=2) &amp;&amp; (r==s)) <br>
+&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; { kh=0; <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; for (int ss=0; ss&lt;3; ss++) <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; if
+(P[ss,ss].IsCross)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; { kh++; <br>
+if (kh==2) { ns=s; nr=r;} <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; //перевірка у діагоналі 2<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; if ((kh!=2) &amp;&amp; (r==2-s)) <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; { kh=0; <br>
+for (int ss=0; ss&lt;3; ss++) <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; if
+(P[ss,2-ss].IsCross)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; { kh++; <br>
+if (kh==2) { ns=s; nr=r; } <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; if (kh!=2)&nbsp; //якщо немає
+виграшного ходу і<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; //загрози
+програшу – випадковий хід<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; {<br>
+&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; Random RN = new Random();<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; do&nbsp;&nbsp;&nbsp; {nr = RN.Next(3); ns =
+RN.Next(3);}<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+while (!P[nr,ns].IsClear);<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; P[nr,ns].SetNull(); Moves++;<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; Control(); return;<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp; }//Кінець GameButtonClick<br>
+}//Кінець Pole</code><br>
+
+<p>3.&nbsp;&nbsp;&nbsp; Програмний код головної форми програми (на
+доповнення до згенерованого автоматично)</p>
+
+<code>&nbsp;&nbsp;&nbsp; int CrossCount=0, ZeroCount=0; //Лічильники
+перемог<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; public MainForm()<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; {<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+InitializeComponent();<br>
+<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; //додаємо
+обробник для події OnFinish<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; pole1.OnFinish
++= new FinishEventHandler (Finish);<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; void Finish (char Winner)<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; {<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; switch (Winner)<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; {case 'X':
+CrossCount++; labelMan.Text = Convert.ToString (CrossCount); break;<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; case 'O':
+ZeroCount++; labelComp.Text = Convert.ToString (ZeroCount); break;<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; void Button1Click(object sender,
+EventArgs e)<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; {<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; pole1.Clear();<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp; }</code><br>
+
+<h3>Завдання для вдосконалення проекту</h3>
+
+<ol>
+
+  <li>Ім'я та результат того, хто має більше перемог, виділяти червоним
+жирним.</li>
+  <li>Зробити хрестики зеленими, а нулики червоними.</li>
+  <li>Після початку партії кнопка "Почати" стає недоступною до кінця
+партії.</li>
+  <li>Коли перемагає людина, напис "Почати" на кнопці змінюється на
+"Вітаю!" (червоним кольором), а після клацання - знову стає "Почати"
+(чорним кольором).</li>
+  <li>Підраховувати і виводити кількість нічиїх.</li>
+  <li>При клацанні кнопки, що вже позначена генерувати якийсь звук.</li>
+  <li>Забезпечити введення імені людини-гравця та відображення його
+замість слова «ЛЮДИНА».</li>
+  <li>Забезпечити три рівні "майстерності" гри комп'ютера: <br>
+  -&nbsp;&nbsp; &nbsp;початківець (ходить випадково), <br>
+  -&nbsp;&nbsp; &nbsp;кандидат (не пропускає своїх виграшних ходів)<br>
+  -&nbsp;&nbsp; &nbsp;експерт (не пропускає своїх виграшних ходів
+і, по можливості, заважає виграти людині).</li>
+  <li>Підсвічувати лінію знаків, яка призвела до перемоги.</li>
+  <li>Замість символів «Х» та «О» виводити на кнопці графічні
+зображення хрестика та нулика.</li>
+  <li>Забезпечити людині можливість вибору, чим грати (хрестиками чи
+нуликами).</li>
+  <li>Забезпечити можливість вибору, хто ходитиме першим (у всіх
+партіях): комп’ютер чи людина.</li>
+  <li>Забезпечити можливість вибору, хто ходитиме першим: у першій
+партії і при нічиїй – комп’ютер чи людина, а в наступних – переможець
+попередньої партії, чи переможений.<br>
+
+</li>
+</ol>
+<h3>Завдання для самостійної розробки</h3>
+<p>Розробити програму, що імітує головоломку «15».</p>
+
+<br>
+
+</body></html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html><head>
+<meta content="text/html; charset=Windows-1251" http-equiv="content-type"><title>Проект "Шифрувальник"</title>
+
+</head>
+<body>
+<h3>Пилипчук О.П., вчитель інформатики Гаврилівської ЗОШ
+Теофіпольського
+району Хмельницької області</h3>
+<h1>Проект "Шифрувальник" (С#)</h1>
+<strong>Завдання</strong>. Розробити програму для
+шифрування введеного тексту обміном символів, що стоять поряд: 1-го з
+2-м, 3-го з 4-м, 5-го з 6-м і т.д.<br>
+<h3>Базовий матеріал</h3>
+<ol>
+<li>Компоненти <em>Label</em> та <em>TextBox</em>,
+їхні властивості.</li>
+<li>Цикл <em>for</em>.</li>
+<li>Тернарна операція <em>a ? b : c</em>.</li>
+</ol>
+<h3>Детальний опис функціонування проекту</h3>
+1. Зовнішній вигляд вікна програми показаний на малюнку:<br>
+<br>
+<div style="text-align: center;"><img style="width: 352px; height: 147px;" alt="Вікно програми &quot;Шифрувальник&quot;" src="coder1.gif"><br>
+</div>
+<br>
+2. При введенні у верхнє текстове поле (див. мал.) у нижньому відразу
+з’являється зашифрований текст.<br>
+3. Нижнє текстове поле недоступне для редагування, але доступне для
+копіювання. Це дасть можливість експериментувати з програмою, зокрема
+пересвідчитись, що вона дозволяє розшифровувати отриману шифровку.<br>
+<h3>План розробки</h3>
+1. Встановити на форму компоненти:<br>
+<br>
+<table style="text-align: left; width: 100%;" border="1" cellpadding="2" cellspacing="2">
+<tbody>
+<tr>
+<td>Тип</td>
+<td>Ім’я (Name)</td>
+<td>Призначення</td>
+</tr>
+<tr>
+<td>Label</td>
+<td>label1, label2</td>
+<td>Підписи текстових полів</td>
+</tr>
+<tr>
+<td>TextBox</td>
+<td>T1, T2</td>
+<td>Текстові поля для введення даних та для виведення
+результату відповідно</td>
+</tr>
+</tbody>
+</table>
+<br>
+2. Встановити властивість <em>ReadOnly</em> текстового
+поля <em>T2</em> рівною <em>true</em>. Це
+забезпечить недоступність його для редагування, але дозволить копіювати
+текст.<br>
+<br>
+3. Створити обробник події <em>TextChanged</em> (Текст
+змінився)
+для текстового поля <em>Т1</em>, в якому &nbsp;забезпечити формування тексту у полі <em>Т2</em> в процесі аналізу тексту поля <em>Т1</em>.<br><h3>
+Приклад програмного коду</h3>
+<code>/*<br>
+&nbsp;* Created by SharpDevelop.<br>
+&nbsp;* Date: 04.12.2007<br>
+&nbsp;*/<br>
+<br>
+using System;<br>
+using System.Collections.Generic;<br>
+using System.Drawing;<br>
+using System.Windows.Forms;<br>
+<br>
+namespace coder<br>
+{<br>
+&nbsp;&nbsp;&nbsp; public partial class MainForm : Form<br>
+&nbsp;&nbsp;&nbsp; {<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; public
+MainForm()<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+{&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;
+InitializeComponent();&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; void
+TextBox1TextChanged(object sender, EventArgs e)<br>
+&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+{<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; T2.Text="";<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; int i;<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; for (i=0;i&lt;T1.Text.Length;i+=2)<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; T2.Text+=
+((i+1)&lt;T1.Text.Length ? <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+T1.Text[i+1].ToString() : "")+ T1.Text[i];<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp; }<br>
+}</code><br><br><strong></strong><h3>Завдання для вдосконалення проекту</h3>
+1.&nbsp;Доповнити проект кількома радіокнопками для вибору методу шифрування
+та реалізувати відповідну можливість.<br>
+<h3>Завдання для самостійної розробки</h3>
+1. Скласти програму для шифрування тексту таким способом: символи
+записуються в рядки квадратної таблиці найменшого можливого розміру, а
+зчитуються зі стовпців.<br>
+</body></html>

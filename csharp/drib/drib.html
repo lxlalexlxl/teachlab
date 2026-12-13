@@ -1,0 +1,199 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="uk"><head>
+<meta content="text/html; charset=windows-1251" http-equiv="content-type"><title>Моделювання звичайних дробів у C#</title>
+<style type="text/css"></style>
+<link rel="stylesheet" href="../../css1.css" type="text/css">
+<meta content="Пилипчук О.П." name="author"></head>
+<body>
+<p class="author">Пилипчук
+О.П., вчитель інформатики Гаврилівської ЗОШ І-ІІІ ступенів
+Теофіпольського району Хмельницької області</p>
+<h1>Моделювання звичайних дробів засобами об'єктноорієнтованого
+програмування (C#)</h1>
+<p>Перехід до об'єктноорієнтованого програмування для тих, хто вихований на процедурному стилі, виявляється досить непростим. Наведений нижче матеріал допоможе зробити перші кроки у ООП.</p>
+<h3>Задача</h3>
+Створити клас для забезпечення виконання операцій зі звичайними дробами.<br>
+<h3>Теоретичні відомості</h3>
+Для реалізації проекту потрібно розуміти основи об’єктноорієнтованого
+підходу до розробки програм.
+<br>
+<br>
+В подібній ситуації програміст розробляє новий клас даних, після чого
+може користуватися
+об’єктами цього класу поряд з об’єктами стандартних типів, на зразок:<br>
+<br>
+<code>int A;<br>
+Drib B,C,D;</code><br>
+<br>
+і далі в програмі:<br>
+<br>
+<code>D=B+D;</code><br>
+<br>
+тощо.<br>
+<br>
+Вдало
+спроектовані класи значно прискорюють і спрощують розробку великих
+програм. Щоб при побудові виразів повноцінно користуватися
+даними
+нового типу (тобто, об'єктами нового класу), слід також описати правила
+виконання операцій над ними. Якщо це якась з операцій, які вже
+використовуються для даних інших типів, то такий опис називають
+перевантажуванням операції. Термін "перевантажування" тут означає, що
+раніше використовувана операція набуває додаткового нового змісту.<br>
+<br>
+У наведеній програмі для класу Drib здійснене перевантажування операції
+додавання. Лише в такому разі у програмі можна користуватися операцією
+додавання даних цього типу.
+<h3>Хід розробки</h3>
+1. Створимо новий консольний проект і перед словами <code>class Program</code>
+розмістимо опис класу <code>Drib</code>. Обмежимось
+для початку мінімальною функціональністю класу <code>Drib</code>:<br>
+<ul>
+<li>для створення об'єктів розробимо конструктор, який за
+отриманим в якості аргумента рядком виду "34/56" формуватиме об'єкт
+класу <code>Drib</code>;</li>
+<li>розробимо метод ToString(), при виклику якого буде
+формуватися рядкове подання дробу;</li>
+<li>перевантажимо операцію додавання для того, щоб можна було
+записувати вирази і отримувати результат додавання дробів.<code></code></li>
+</ul><code></code>
+<table style="text-align: left; width: 100%;" border="1" cellpadding="2" cellspacing="2">
+<tbody>
+<tr>
+<td><code>class Drib<br>
+{</code></td>
+<td style="background-color: rgb(255, 255, 204);" width="40%"><code> початок опису класу</code></td>
+</tr>
+<tr>
+<td><code>&nbsp;&nbsp;&nbsp; int chis;<br>
+&nbsp;&nbsp;&nbsp; int znam;<br>
+</code></td>
+<td style="background-color: rgb(255, 255, 204);"><code>два
+цілочисельні поля: чисельник та
+знаменник</code></td>
+</tr>
+<tr>
+<td><code>&nbsp;&nbsp;&nbsp; public
+Drib(string S)<br>
+&nbsp;&nbsp;&nbsp; {<br>
+</code></td>
+<td style="background-color: rgb(255, 255, 204);"><code>початок
+опису конструктора</code></td>
+</tr>
+<tr>
+<td><code>&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; string [] a=new string[2];<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+a=S.Split('/');<br>
+</code></td>
+<td style="background-color: rgb(255, 255, 204);"><code>
+а - масив з двох рядків для зберігання
+підрядків, виділених з рядка при виклику методу&nbsp;</code><code>Split('/').
+Аргумент&nbsp;</code><code>'/' - символ-розділювач
+підрядків у рядку.</code></td>
+</tr>
+<tr>
+<td><code>&nbsp;&nbsp;
+&nbsp; &nbsp; &nbsp;chis=Convert.ToInt16(a[0]);<br>
+&nbsp; &nbsp; &nbsp; &nbsp; znam=Convert.ToInt16(a[1]);<br>
+&nbsp;&nbsp;&nbsp; }<br>
+</code></td>
+<td style="background-color: rgb(255, 255, 204);"><code>поле
+chis отримує значення чисельника
+записаного в рядку дробу, а поле </code><code>znam -
+знаменника.</code><code><br>
+Кінець опису конструктора</code></td>
+</tr>
+<tr>
+<td><code>&nbsp;&nbsp;&nbsp;&nbsp;public
+new string ToString() <br>
+&nbsp;&nbsp;&nbsp;&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+return&nbsp;chis.ToString() +"/"+znam.ToString();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+</code></td>
+<td style="background-color: rgb(255, 255, 204);"><code>Реалізація
+методу </code><code>ToString():
+повертає рядок, що складається з рядкових представлень чисельника та
+знаменника, між якими вставлений символ '</code><code>/'</code></td>
+</tr>
+<tr>
+<td><code>
+&nbsp;&nbsp;&nbsp; public static Drib operator+ (Drib d1,
+Drib d2)<br>
+&nbsp;&nbsp;&nbsp; {<br>
+</code></td>
+<td style="background-color: rgb(255, 255, 204);"><code>Початок
+опису операторного методу для
+перевантажування операції додавання. Формальні параметри d1 та d2 в
+межах методу відіграють роль доданків.</code></td>
+</tr>
+<tr>
+<td><code>&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; Drib
+d=new Drib (1,1);<br>
+</code></td>
+<td style="background-color: rgb(255, 255, 204);"><code>допоміжний
+дріб для обчислення суми</code></td>
+</tr>
+<tr>
+<td><code>&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;
+d.chis=d1.chis*d2.znam+d1.znam*d2.chis;<br>
+</code></td>
+<td style="background-color: rgb(255, 255, 204);"><code>знаходимо
+чисельник за відомими полями доданків</code></td>
+</tr>
+<tr>
+<td><code>&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;
+d.znam=d1.znam*d2.znam;<br>
+</code></td>
+<td style="background-color: rgb(255, 255, 204);"><code>знаходимо
+знаменник</code></td>
+</tr>
+<tr>
+<td><code>&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; return d;<br>
+&nbsp;&nbsp;&nbsp; }<br>
+</code></td>
+<td style="background-color: rgb(255, 255, 204);"><code>повертаємо
+отриманий дріб - суму аргументів </code></td>
+</tr>
+<tr>
+<td><code>
+}</code></td>
+<td style="background-color: rgb(255, 255, 204);"><code>кінець
+опису класу Drib</code></td>
+</tr>
+</tbody>
+</table>
+<br>
+2. Готово! Можна розпочати випробування<br>
+<br>
+<code>
+class Program<br>
+{<br>
+&nbsp;&nbsp;&nbsp; public static void Main(string[] args)<br>
+&nbsp;&nbsp;&nbsp; {<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; Drib
+F=new Drib ("1/3"); // змінна F ініціалізується значенням 1/3<br>&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; Drib
+G=new Drib ("1/2"); // змінна G ініціалізується значенням 1/2<br>
+<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; F=F+G; // додавання дробів<br>
+<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+Console.Write(F.ToString()); // виведення дробу на екран<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+Console.ReadKey(true);<br>
+&nbsp;&nbsp;&nbsp; }<br>
+}</code><h3>Завдання</h3>
+<ol>
+<li>Доповнити клас <code>Drib</code> ще одним конструктором, який матиме два аргументи - цілі значення чисельника та знаменника.
+</li><li>Виконати перевантажування інших арифметичних операцій.
+</li><li>Вдосконалити код класу <code>Drib</code> так, щоб при виконанні всіх операцій (зокрема при виклику конструкторів) виконувалося скорочення дробу.
+ <br><i>Примітка</i>. Для цього можна створити доступну тільки в межах класу функцію і в потрібний момент викликати її.<br>
+</li></ol>
+</body></html>
