@@ -1,0 +1,263 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="uk"><head><meta content="text/html; charset=windows-1251" http-equiv="content-type"><title>Хрестики-нулики на Паскалі</title><meta content="Пилипчук О.П." name="author"></head><body><h3> Пилипчук О.П., вчитель інформатики Гаврилівської ЗОШ Теофіпольського району Хмельницької області</h3><h1>Хрестики-нулики</h1><h2>Процедурне програмування мовою Паскаль</h2>
+Програмування ігор справа цікава і захоплююча. Проте, починати бажано з
+чогось простого і зрозумілого. Спробуємо скласти ігрову програму, яка
+перетворить комп'ютер на партнера у популярній грі "Хрестики-нулики".
+Причому, це буде класичний варіант, в якому поле складається з 9
+клітинок (квадрат 3*3). Гравці по черзі ставлять в клітинки значки:
+один - хрестики, другий - нулики. Виграє той, хто поставить три своїх
+значки в один ряд (по вертикалі, по горизонталі або по діагоналі).
+<br><h3>Технічні умови</h3>
+<ol><li>Середовище розробки - Free Pascal, з використанням лише
+засобів, доступних у Turbo Pascal 7.0. Це зробить програму
+універсальнішою.</li><li>Програма не використовуватиме графічних засобів. Ігрове поле буде зображене текстовими засобами.</li><li>Комп'ютер починатиме гру і гратиме "нуликами".
+  <br></li>
+</ol><h3>Базовий матеріал</h3>
+<ol><li>Використання двовимірного масиву.</li><li>Вкладені цикли.</li><li>Процедури користувача.</li><li>Процедури для роботи з екраном (модуль Crt): ClrScr, Textcolor(), gotoxy().</li>
+</ol><h3>Розробка програми</h3> 
+<em>Якщо з подальшого тексту вилучити пояснення, залишиться працездатна програма (по ідеї :)
+</em>
+<br> 
+<br> 1. Спочатку, як і домовлялись, включаємо модуль для роботи з текстовим екраном (Crt):
+<br> 
+<br> 
+<code>program hrest_nol;
+  <br> uses crt;
+  <br> 
+  <br>
+</code>2. Основна структура даних - масив, який моделює ігрове поле.
+Кожен його елемент може містити символ '0', 'Х' або пропуск, залежно
+від того, що має бути в клітинці ігрового поля:
+<br> 
+<br> 
+<code>var pole : array [1..3,1..3] of char;
+  <br>
+</code>
+<br>3. Відразу ж і процедура, яку потрібно буде викликати на початку гри, щоб очистити поле. У всі комірки заносимо пропуски:
+<br> 
+<br> 
+<code>procedure inicial;
+  <br> var r,s:integer;
+  <br> begin
+  <br> &nbsp; for r:=1 to 3 do
+  <br> &nbsp;&nbsp;&nbsp; for s:=1 to 3 do pole[r,s]:=' '
+  <br> end;
+  <br> 
+  <br>
+</code>4. Процедура, результатом якої будуть... "грати", намальовані на
+екрані, тобто шаблон ігрового поля. Звідси, власне, й назва. З
+використанням циклів вона була б коротшою, зате без них - дуже наочна
+;):
+<br> 
+<br> 
+<code>procedure grati;
+  <br> begin
+  <br> &nbsp; ClrScr; Textcolor(red);
+  <br> 
+  <br>
+&nbsp; gotoxy(25,4);&nbsp;&nbsp; writeln
+('&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '); <br> &nbsp; gotoxy(25,5);&nbsp;&nbsp; writeln
+('&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '); <br>&nbsp; gotoxy(25,6);&nbsp;&nbsp; writeln
+('&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '); <br> &nbsp; gotoxy(25,7);&nbsp;&nbsp; writeln
+('&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '); <br> &nbsp; gotoxy(25,8);&nbsp;&nbsp; writeln ('*******************************');
+  <br> &nbsp; gotoxy(25,9);&nbsp;&nbsp; writeln ('*******************************');
+  <br>
+&nbsp; gotoxy(25,10);&nbsp; writeln
+('&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '); <br> &nbsp; gotoxy(25,11);&nbsp; writeln
+('&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '); <br> &nbsp; gotoxy(25,12);&nbsp; writeln
+('&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '); <br> &nbsp; gotoxy(25,13);&nbsp; writeln
+('&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '); <br> &nbsp; gotoxy(25,14);&nbsp; writeln ('*******************************');
+  <br> &nbsp; gotoxy(25,15);&nbsp; writeln ('*******************************');
+  <br>
+&nbsp; gotoxy(25,16);&nbsp; writeln
+('&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '); <br> &nbsp; gotoxy(25,17);&nbsp; writeln
+('&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '); <br> &nbsp; gotoxy(25,18);&nbsp; writeln
+('&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '); <br> &nbsp; gotoxy(25,19);&nbsp; writeln
+('&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ') <br> end;
+  <br> 
+  <br>
+</code>5. З назви цієї процедури має бути зрозуміло, що призначена вона
+для малювання хрестика. Де саме він з'явиться, залежить від аргументів
+r (рядок) і s (стовпець):
+<br> 
+<br> 
+<code>procedure hrest (r,s:integer);
+  <br> begin
+  <br> &nbsp; textcolor (green);
+  <br> &nbsp; gotoxy(s*11+14,r*6-2); write (' ##&nbsp;&nbsp; ## ');
+  <br> &nbsp; gotoxy(s*11+14,r*6-1); write ('&nbsp;&nbsp; ###&nbsp;&nbsp; ');
+  <br> &nbsp; gotoxy(s*11+14,r*6);&nbsp;&nbsp; write ('&nbsp;&nbsp; ###&nbsp;&nbsp; ');
+  <br> &nbsp; gotoxy(s*11+14,r*6+1); write (' ##&nbsp;&nbsp; ## ');
+  <br> end;
+  <br> 
+  <br>
+</code>6. Дуже схожа на попередню але зовсім не така :) процедура для малювання нулика:
+<br> 
+<br>
+<code>
+</code>
+<code>procedure nol (r,s:integer);
+  <br> begin
+  <br> &nbsp; textcolor (white);
+  <br> &nbsp; gotoxy(s*11+14,r*6-2); write ('&nbsp; #####&nbsp; ');
+  <br> &nbsp; gotoxy(s*11+14,r*6-1); write (' ##&nbsp;&nbsp; ## ');
+  <br> &nbsp; gotoxy(s*11+14,r*6);&nbsp;&nbsp; write (' ##&nbsp;&nbsp; ## ');
+  <br> &nbsp; gotoxy(s*11+14,r*6+1); write ('&nbsp; #####&nbsp; ');
+  <br> end;
+  <br> 
+  <br>
+</code>7. Процедура для малювання на екрані поточного вигляду ігрового
+поля. Її доведеться викликати після кожного ходу людини або комп'ютера:
+<br> 
+<br> 
+<code>procedure pokaz_polja;
+  <br> var r,s:integer;
+  <br> begin
+  <br> &nbsp; grati; 
+  <br> &nbsp; for r:=1 to 3 do {аналізуємо кожен рядок масиву,...}
+  <br> &nbsp;&nbsp;&nbsp; for s:=1 to 3 do {...а в рядку - кожен елемент і,...}
+  <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if pole[r,s]&lt;&gt;' ' {...якщо клітинка не порожня,...}
+  <br> &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; then if pole [r,s]='X' then hrest(r,s) {...то малюємо хрестик...}
+  <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp; else nol(r,s); &nbsp;{...або нулик} <br> &nbsp; gotoxy(1,25) {забираємо курсор, щоб не блимав перед очима :)}
+  <br> end;
+  <br> 
+  <br>
+</code>8. Процедура, яка робить програму інтерактивною :), тобто забезпечує хід людини:
+<br> 
+<br> 
+<code>procedure hid_ljudini;
+  <br> var r,s:integer;
+  <br> begin
+  <br> &nbsp;&nbsp; textcolor (yellow);
+  <br> 
+  <br> &nbsp;&nbsp; repeat&nbsp;
+  <br> &nbsp;&nbsp;&nbsp; write ('Введи номер рядка і, через пропуск, - стовпця: ');
+  <br> &nbsp;&nbsp;&nbsp; readln (r,s);
+  <br> &nbsp;&nbsp; until pole[r,s]=' '; {цикл не припиниться, доки людина не походить коректно!}
+  <br> 
+  <br> &nbsp;&nbsp; pole[r,s]:='X'; {ставимо хрестик в масив...}
+  <br> &nbsp;&nbsp; pokaz_polja &nbsp; &nbsp; {і перемальовуємо поле}
+  <br> end;
+  <br> 
+  <br>
+</code>9. А в цій процедурі зосереджений штучний інтелект! Від її
+якості залежить успіх комп'ютера в різного рівня змаганнях, бо вона
+забезпечує хід комп'ютера:
+<br> 
+<br> 
+<code>procedure hid_compa;
+  <br> var r,s,rr,ss,nr,ns,k:integer;
+  <br> begin
+  <br> &nbsp; textcolor (yellow);
+  <br></code><code><br>10. Для перших випробувань досить зробити, щоб комп'ютер обрав порожню клітинку випадковим чином...<br><br>
+</code><code>&nbsp;&nbsp;&nbsp;&nbsp; repeat
+  <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; nr:= 1+random(3); ns:=1+random(3)
+  <br> &nbsp;&nbsp;&nbsp;&nbsp; until (pole[nr,ns]=' ');
+  <br> 
+  <br>
+</code>11. ...і впевнено поставив туди нулик:
+<code>
+  <br> 
+  <br> &nbsp; pole[nr,ns]:='O';
+  <br> &nbsp; pokaz_polja
+  <br> end;</code><br> 
+<br> 12. Після кожного ходу потрібно перевіряти, чи не виграв хтось із партнерів. Це буде зроблено в процедурі 
+<code>perewirka
+</code>. Результат перевірки передається через глобальну змінну 
+<code>prapor
+</code>: пропуск - партія не завершена, '*' - нічия, 'Х' або '0' - виграш відповідної сторони:
+<br> 
+<code>
+  <br> var&nbsp; prapor:char;
+  <br> procedure perewirka;
+  <br> var r,s:integer;
+  <br> begin
+  <br> &nbsp; {перевірка рядків}
+  <br> &nbsp; if (pole[1,1]=pole[1,2]) and (pole[1,1]=pole[1,3]) then prapor:=pole[1,3]
+  <br> &nbsp; else if (pole[2,1]=pole[2,2]) and (pole[2,1]=pole[2,3]) then prapor:=pole[2,3]
+  <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; else if (pole[3,1]=pole[3,2]) and (pole[3,1]=pole[3,3]) then prapor:=pole[3,3]
+  <br> &nbsp; {перевірка стовпців}
+  <br> &nbsp; else if (pole[1,1]=pole[2,1]) and (pole[1,1]=pole[3,1]) then prapor:=pole[1,1]
+  <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; else if (pole[1,2]=pole[2,2]) and (pole[1,2]=pole[3,2]) then prapor:=pole[1,2]
+  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; else
+if (pole[1,3]=pole[2,3]) and (pole[1,3]=pole[3,3]) then
+prapor:=pole[1,3] <br> &nbsp; {перевірка діагоналі 1}
+  <br> &nbsp; else if (pole[1,1]=pole[2,2]) and (pole[1,1]=pole[3,3]) then prapor:=pole[1,1]
+  <br> &nbsp; {перевірка діагоналі 2}
+  <br> &nbsp; else if (pole[1,3]=pole[2,2]) and (pole[1,3]=pole[3,1]) then prapor:=pole[2,2]
+  <br> &nbsp; {перевірка на нічию}
+  <br> &nbsp; else begin prapor:='*';
+  <br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;for r:=1 to 3 do 
+  <br> &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;for s:=1 to 3 do
+  <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; &nbsp;&nbsp;&nbsp; if pole[r,s]=' ' then prapor:=' '&nbsp; 
+  <br> &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;end
+  <br> end;
+  <br> 
+  <br>
+</code>13. А ось і сама програма:
+<br> 
+<br> 
+<code>begin
+  <br> &nbsp; randomize; prapor:=' ';
+  <br> &nbsp; writeln ('Ну що? Зіграємо? Я ходжу нуликами');
+  <br> &nbsp; readln;
+  <br> 
+  <br> &nbsp; inicial;
+  <br>
+</code>
+<br> 14. Основний цикл. Комп'ютер і людина ходять по черзі, аж поки перевірка покаже, що гра завершена:
+<br> 
+<code>
+  <br> &nbsp; repeat
+  <br> &nbsp;&nbsp;&nbsp; hid_compa;
+  <br> &nbsp;&nbsp;&nbsp; perewirka;
+  <br> &nbsp;&nbsp;&nbsp; if prapor=' ' then begin
+  <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+hid_ljudini; <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+perewirka <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+end <br> &nbsp; until prapor&lt;&gt;' ';
+  <br> 
+  <br>
+</code>15. Розбір результатів:
+<br> 
+<br> 
+<code>&nbsp; textcolor (yellow);
+  <br> 
+  <br> &nbsp; if prapor='X' then writeln ('Вітаю! Ти достойний суперник!')
+  <br> &nbsp; else if prapor='O' then writeln ('Тренуйся, і колись гратимеш так, як Я!')
+  <br> &nbsp; &nbsp;&nbsp;&nbsp; &nbsp;else writeln ('НІЧИЯ...');
+  <br> 
+  <br> &nbsp; readln
+  <br> end.
+  <br></code><br>16.
+Тепер можна випробувати програму. Звичайно, якість гри комп'ютера не
+вражає: ну не можна в цій грі ходити випадковим чином! Про те, як
+наростити&nbsp;штучний інтелект читайте в наступному матеріалі. </body></html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html><head>
+<meta content="text/html; charset=Windows-1251" http-equiv="content-type"><title>Вправи для розвитку логічного мислення при вивченні теми
+“Рядкові величини”</title>
+
+</head><body>
+<h3>ПИЛИПЧУК О.П., вчитель інформатики Гаврилівської ЗОШ І-ІІІ
+ступенів Теофіпольського району Хмельницької області<br>
+</h3>
+<h1>Вправи для розвитку логічного мислення при вивченні теми
+“Рядкові величини”</h1>
+<p>При вивченні теми “Рядкові величини” розділу “Основи
+алгоритмізації” поряд з завданнями репродуктивного характеру різної
+складності можна застосовувати вправи з логічним навантаженням. Вони
+відрізняються тим, що крім власне побудови алгоритму або написання
+програми потребують додаткових інтелектуальних зусиль: учень має
+проаналізувати структуру об’єктів, про які йдеться в умові, помітити
+певні закономірності, іноді провести узагальнення і лише після цього
+стає можливим написання програми.</p>
+<p>Методика їх використання може бути різною. Наприклад, таку
+вправу можна запропонувати самостійно виконати краще підготовленим
+учням, а час, що вивільниться присвятити роботі з іншими дітьми над
+простішими завданнями. Ще один варіант: поділивши клас на декілька груп
+можна провести міні-олімпіаду.</p>
+<p>Ось зразки таких задач, побудованих на матеріалі теми “Рядкові
+величини”.</p>
+<p>1.&nbsp;&nbsp; &nbsp;Перевірити, чи введений рядок
+є правильним математичним виразом, що містить цілі числа і знаки
+чотирьох основних математичних операцій.</p>
+<p>2.&nbsp;&nbsp; &nbsp;Перевірити, чи введений рядок
+є правильним математичним виразом, що містить цілі числа, дужки і знаки
+чотирьох основних математичних операцій.</p>
+<p>3.&nbsp;&nbsp; &nbsp;Розгляньте приклади адрес
+(URL) Web-серверів в Інтернеті:</p>
+<p><strong>http://www.microsoft.com</strong></p>
+<p><strong>http://www.boutell.com</strong></p>
+<p><strong>http://www.astro.umd.edu</strong></p>
+<p>Перевірити, чи введений з клавіатури рядок є правильною
+адресою Web-серверу.</p>
+<p>4.&nbsp;&nbsp; &nbsp;Ваші конкуренти
+використовують хитромудрий код для захисту інформації. Але Вам вдалось
+отримати зразки роботи їхньої програми для шифрування тексту. Ось вони:</p>
+<br>
+<table style="text-align: left; width: 60%;" border="1" cellpadding="2" cellspacing="2">
+<tbody>
+<tr>
+<td style="background-color: rgb(255, 255, 204);" align="left" valign="middle"><strong>Вхідний
+текст</strong></td>
+<td style="background-color: rgb(255, 255, 204);" align="left" valign="middle"><strong>Зашифрований
+текст</strong></td>
+</tr>
+<tr>
+<td style="background-color: rgb(204, 255, 255);" align="left" valign="middle">клас&nbsp;&nbsp;</td>
+<td style="background-color: rgb(204, 255, 255);" align="left" valign="middle">&nbsp;&nbsp;слак</td>
+</tr>
+<tr>
+<td style="background-color: rgb(204, 255, 255);" align="left" valign="middle">супер&nbsp;&nbsp;</td>
+<td style="vertical-align: middle; text-align: left; background-color: rgb(204, 255, 255);">&nbsp;&nbsp;рупес</td>
+</tr>
+<tr>
+<td style="background-color: rgb(204, 255, 255);" align="left" valign="middle">компас&nbsp;&nbsp;</td>
+<td style="background-color: rgb(204, 255, 255);" align="left" valign="middle">&nbsp;&nbsp;сопмак</td>
+</tr>
+<tr>
+<td style="background-color: rgb(204, 255, 255);" align="left" valign="middle">інформатика&nbsp;&nbsp;</td>
+<td style="background-color: rgb(204, 255, 255);" align="left" valign="middle">&nbsp;&nbsp;аниоамртфкі</td>
+</tr>
+</tbody>
+</table>
+&nbsp;&nbsp; &nbsp;<br>
+<p>Скласти програму і розшифрувати секретне повідомлення: </p>
+<p><strong>?чтрА_.асіафсрваоисіля_к_ацнт_миопнв_ян_а_оиВ</strong></p>
+<p>5.&nbsp;&nbsp; &nbsp;Не використовуючи вкладені
+цикли перевірити, скільки разів у введеному з клавіатури реченні
+зустрічається слово дуга.</p>
+<p>Для прикладу розглянемо, як може міркувати учень над здачею
+№5. Якби не було обмеження на використання вкладених циклів, алгоритм
+міг би бути такий (див блок-схему).&nbsp;</p>
+<p style="text-align: center;">$IMAGE1$</p>
+<p>У Паскалі є стандартна функція <em>pos</em>, яка
+„вміє“ знаходити перше входження підрядка в рядок. Якщо ж підрядок не
+знайдено, функція повертає 0. Плідна ідея полягає в тому, що ми
+відмовляємось від збереження вихідного рядка в незмінному вигляді
+(умова задачі не накладає на це жодних обмежень): після перевірки
+входження будемо відразу вилучати знайдений підрядок з основного рядка.
+Це якраз і дасть можливість обійтися тільки функцією <em>pos</em>.
+Ось програма, яка реалізує цю ідею:<br>
+</p>
+<code>program N5;<br>
+var c:integer;<br>
+&nbsp;&nbsp;&nbsp; s,s1:string;<br>
+begin<br>
+&nbsp; writeln('Введiть рядок:');<br>
+&nbsp; readln(s);<br>
+<br>
+&nbsp; c:=0;<br>
+&nbsp; s1:='дуга';<br>
+<br>
+<span style="font-weight: bold;">&nbsp; while
+pos(s1,s)&lt;&gt;0 do</span><br style="font-weight: bold;">
+<span style="font-weight: bold;">&nbsp; begin</span><br style="font-weight: bold;">
+<span style="font-weight: bold;">&nbsp; &nbsp;
+delete (s,pos(s1,s),length(s1));</span><br style="font-weight: bold;">
+<span style="font-weight: bold;">&nbsp;&nbsp;&nbsp;
+inc(c)</span><br style="font-weight: bold;">
+<span style="font-weight: bold;">&nbsp; end;</span><br style="font-weight: bold;">
+<br>
+&nbsp; writeln(c);<br>
+&nbsp; readln<br>
+end.</code><br>
+<br>
+Як бачимо, реалізований в програмі алгоритм компактніший від описаного
+блок-схемою: він містить лише один цикл і жодного умовного оператора.<br>
+</body></html>

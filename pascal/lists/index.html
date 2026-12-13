@@ -1,0 +1,128 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="uk"><head>
+<meta content="text/html;charset=windows-1251" http-equiv="Content-Type"><title>Динамічний однонаправлений список</title>
+
+<meta content="Пилипчук О.П" name="author">
+</head><body>
+<h3> Пилипчук О.П., вчитель інформатики Гаврилівської ЗОШ
+Теофіпольського району Хмельницької області</h3>
+<h1>Динамічний однонаправлений список</h1>
+<h2>Об'єктно-орієнтоване програмування у Free Pascal, Turbo Pascal 7</h2><code>
+<font color="#008000"><br>Утворити однонаправлений список, елементами
+якого є записи, що містять інформацію про учнів: ім'я, прізвище, клас.
+Відсортувати його в алфавітному порядку </font></code><code><font color="#008000">за першою літерою імені.</font></code><br><code><font color="#008000"><br><br></font>
+<font color="#0000c0"><b>program</b></font>&nbsp;n1;<br>
+<br>
+<font color="#0000c0"><b>type</b></font>&nbsp;PElement&nbsp;=&nbsp;^TElement;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TElement&nbsp;=&nbsp;<font color="#0000c0"><b>record</b></font><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Im,Pr:<font color="#0000c0"><b>string</b></font>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Klas:<font color="#a00000">integer</font>;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Next:PElement;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>end</b></font>;<br>
+<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TList=object<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Head:PElement;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructor&nbsp;Init;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;destructor&nbsp;Kill;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>procedure</b></font>&nbsp;Add&nbsp;(i,p:<font color="#0000c0"><b>string</b></font>;&nbsp;k:<font color="#a00000">integer</font>;&nbsp;g:<font color="#0000c0"><b>string</b></font>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>procedure</b></font>&nbsp;Sort;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>procedure</b></font>&nbsp;Print;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>end</b></font>;<br>
+<br>&nbsp;&nbsp;&nbsp;&nbsp;constructor&nbsp;TList.Init;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>begin</b></font><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;New(Head);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Head^.Next:=Nil<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>end</b></font>;<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;destructor&nbsp;TList.Kill;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>var</b></font>&nbsp;F:PElement;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>begin</b></font><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>repeat</b></font><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;F:=Head^.Next;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Dispose&nbsp;(Head);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Head:=F^.Next;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>until</b></font>&nbsp;Head=nil;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Dispose&nbsp;(F);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>end</b></font>;<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>procedure</b></font>&nbsp;TList.Add&nbsp;(i,p:<font color="#0000c0"><b>string</b></font>;&nbsp;k:<font color="#a00000">integer</font>;&nbsp;g:<font color="#0000c0"><b>string</b></font>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>var</b></font>&nbsp;Finger:PElement;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>begin</b></font><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Finger:=Head;<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>while</b></font>&nbsp;Finger^.Next&lt;&gt;Nil&nbsp;<font color="#0000c0"><b>do</b></font><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Finger:=Finger^.Next;<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;New(Finger^.Next);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Finger^.Next^.Next:=Nil;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Finger^.Next^.Im:=i;&nbsp;Finger^.Next^.Pr:=p;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Finger^.Next^.Klas:=k;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>end</b></font>;<br>
+<br></code><code><font color="#0000c0"><b>var</b></font>&nbsp;H:^TList;<br>
+<br></code><code>
+&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>procedure</b></font>&nbsp;TList.Sort;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>const</b></font>&nbsp;Alf=<font color="#c000c0">'АБВГҐДЕЄЖЗИІЇЙКЛМНОПРНСТУФХЦЧШЩЬЮЯ'</font>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>var</b></font>&nbsp;F1,&nbsp;F2,&nbsp;FP&nbsp;:PElement;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>begin</b></font><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;F1:=Head;<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>while</b></font>&nbsp;F1^.Next&lt;&gt;Nil&nbsp;<font color="#0000c0"><b>do</b></font><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>begin</b></font><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FP:=F1;<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;F2:=F1^.Next;<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>while</b></font>&nbsp;F2^.Next&lt;&gt;Nil&nbsp;<font color="#0000c0"><b>do</b></font><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>begin</b></font><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>if</b></font>&nbsp;<font color="#a00000">Pos</font>(F2^.Next^.Im[1],Alf)&lt;=<font color="#a00000">Pos</font>(FP^.Next^.Im[1],Alf)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>then</b></font>&nbsp;<font color="#0000c0"><b>begin</b></font><br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FP:=F2;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>end</b></font>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;F2:=F2^.Next;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>end</b></font>;<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>if</b></font>&nbsp;(FP&lt;&gt;F1)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>then</b></font>&nbsp;<font color="#0000c0"><b>begin</b></font><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;F2:=F1^.Next;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;F1^.Next:=FP^.Next;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FP^.Next:=F1^.Next^.Next;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;F1^.Next^.Next:=F2;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>end</b></font>;<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;F1:=F1^.Next;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>end</b></font>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>end</b></font>;<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>procedure</b></font>&nbsp;TList.Print;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>var</b></font>&nbsp;Finger:PElement;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>begin</b></font><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Finger:=Head;<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>while</b></font>&nbsp;Finger^.Next&lt;&gt;Nil&nbsp;<font color="#0000c0"><b>do</b></font><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>begin</b></font>&nbsp;&nbsp;<font color="#a00000">Write</font>&nbsp;(Finger^.Next^.Im,<font color="#c000c0">'&nbsp;'</font>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Finger:=Finger^.Next;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>end</b></font>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="#a00000">writeln</font><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>end</b></font>;<br>
+<br>
+<br>
+<br>
+<font color="#0000c0"><b>begin</b></font><br>
+&nbsp;&nbsp;new(H);<br>
+&nbsp;&nbsp;H^.Init;<br>
+&nbsp;&nbsp;H^.Add(<font color="#c000c0">'‚&nbsp;&#225;&#168;«&#283;'</font>,<font color="#c000c0">'&#65533;&#260;&#341;&#260;&#321;&#260;«&nbsp;'</font>,4,<font color="#c000c0">'&#65533;-42'</font>);<br>
+&nbsp;&nbsp;H^.Add(<font color="#c000c0">'&#377;&#260;&#226;&#341;®'</font>,<font color="#c000c0">'€­&#226;®­&#238;&#350;'</font>,5,<font color="#c000c0">'€-53'</font>);<br>
+&nbsp;&nbsp;H^.Add(<font color="#c000c0">'€­¤&#341;?©'</font>,<font color="#c000c0">'&#352;&#168;&#225;«&#238;&#350;'</font>,1,<font color="#c000c0">'‘-12'</font>);<br>
+&nbsp;&nbsp;H^.Add(<font color="#c000c0">'‚&nbsp;&#225;&#271;'</font>,<font color="#c000c0">'&#65533;&#260;&#341;&#260;&#321;&#260;«&nbsp;'</font>,4,<font color="#c000c0">'&#65533;-42'</font>);<br>
+&nbsp;&nbsp;H^.Add(<font color="#c000c0">'&#381;«&#260;&#350;&#225;&nbsp;­¤&#341;'</font>,<font color="#c000c0">'€­&#226;®­&#238;&#350;'</font>,5,<font color="#c000c0">'€-53'</font>);<br>
+&nbsp;&nbsp;H^.Add(<font color="#c000c0">'€­&#226;®­'</font>,<font color="#c000c0">'&#352;&#168;&#225;«&#238;&#350;'</font>,1,<font color="#c000c0">'‘-12'</font>);<br>
+<br>
+&nbsp;&nbsp;<font color="#a00000">writeln</font>&nbsp;(<font color="#c000c0">'„®&nbsp;&#225;®&#341;&#226;&#259;&#728;&nbsp;­­&#271;:'</font>);H^.Print;<font color="#a00000">writeln</font>;<br>
+&nbsp;&nbsp;H^.Sort;&nbsp;<font color="#a00000">writeln</font>;<br>
+&nbsp;&nbsp;<font color="#a00000">writeln</font>&nbsp;(<font color="#c000c0">'&#377;?&#225;«&#271;&nbsp;&#225;®&#341;&#226;&#259;&#728;&nbsp;­­&#271;:'</font>);&nbsp;&nbsp;H^.Print;<br>
+<br>
+<font color="#008000">{&nbsp;&nbsp;Dispose(H,Kill)}</font><br>
+<br>
+<font color="#0000c0"><b>end</b></font>.<br></code>
+</body></html>
