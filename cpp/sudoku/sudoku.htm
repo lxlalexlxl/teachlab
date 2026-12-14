@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>sudoku.htm</title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<meta name="generator" content="SynEdit HTML exporter" />
+<style type="text/css">
+<!--
+body { color: #000000; background-color: #FFFFFF; }
+.cpp1-assembler { color: #0000FF; }
+.cpp1-character { color: #000000; }
+.cpp1-comment { color: #0A246A; font-style: italic; }
+.cpp1-float { color: #800080; }
+.cpp1-hexadecimal { color: #800080; }
+.cpp1-identifier { color: #000000; }
+.cpp1-illegalchar { color: #000000; }
+.cpp1-number { color: #800080; }
+.cpp1-octal { color: #800080; }
+.cpp1-preprocessor { color: #008000; }
+.cpp1-reservedword { color: #000000; font-weight: bold; }
+.cpp1-space { background-color: #FFFFFF; color: #000000; }
+.cpp1-string { color: #FF0000; }
+.cpp1-symbol { color: #000000; }
+-->
+</style>
+</head>
+<body>
+<pre>
+<code><span style="font: 10pt Courier New;"><span class="cpp1-preprocessor">#include&lt;fstream&gt;
+</span><span class="cpp1-reservedword">using</span><span class="cpp1-space"> </span><span class="cpp1-reservedword">namespace</span><span class="cpp1-space"> std;
+
+</span><span class="cpp1-reservedword">class</span><span class="cpp1-space"> cell {
+      </span><span class="cpp1-reservedword">public</span><span class="cpp1-symbol">:
+      </span><span class="cpp1-reservedword">bool</span><span class="cpp1-space"> free;        </span><span class="cpp1-comment">//&acirc;&sup3;&euml;&uuml;&iacute;&agrave; &ecirc;&euml;&sup3;&ograve;&egrave;&iacute;&ecirc;&agrave;?
+</span><span class="cpp1-space">      </span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> blocks [</span><span class="cpp1-number">9</span><span class="cpp1-symbol">];   </span><span class="cpp1-comment">//0-&igrave;&icirc;&aelig;&iacute;&agrave; &ntilde;&ograve;&agrave;&acirc;&egrave;&ograve;&egrave; &ouml;&egrave;&ocirc;&eth;&oacute; (&sup3;&iacute;&auml;&aring;&ecirc;&ntilde;-1)
+</span><span class="cpp1-space">      </span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> V;            </span><span class="cpp1-comment">//&ouml;&egrave;&ocirc;&eth;&agrave;
+</span><span class="cpp1-space">      cell () {V=</span><span class="cpp1-number">0</span><span class="cpp1-symbol">; free=</span><span class="cpp1-reservedword">true</span><span class="cpp1-symbol">; 
+               </span><span class="cpp1-reservedword">for</span><span class="cpp1-space"> (</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> i=</span><span class="cpp1-number">0</span><span class="cpp1-symbol">; i&lt;</span><span class="cpp1-number">9</span><span class="cpp1-symbol">; i++) blocks[i]=</span><span class="cpp1-number">0</span><span class="cpp1-symbol">;}
+      </span><span class="cpp1-reservedword">bool</span><span class="cpp1-space"> IsFree() {</span><span class="cpp1-reservedword">return</span><span class="cpp1-space"> free;}
+      </span><span class="cpp1-reservedword">bool</span><span class="cpp1-space"> Can (</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> v) 
+           {</span><span class="cpp1-reservedword">return</span><span class="cpp1-space"> free&amp;&amp;(!blocks[v-</span><span class="cpp1-number">1</span><span class="cpp1-symbol">]);} </span><span class="cpp1-comment">// &divide&egrave; &igrave;&icirc;&aelig;&iacute;&agrave; &ntilde;&ograve;&agrave;&acirc;&egrave;&ograve;&egrave; &ouml;&egrave;&ocirc;&eth;&oacute; v?
+</span><span class="cpp1-space">      </span><span class="cpp1-reservedword">void</span><span class="cpp1-space"> BlockTo (</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> v) 
+           {blocks[v-</span><span class="cpp1-number">1</span><span class="cpp1-symbol">]++;} </span><span class="cpp1-comment">// &ccedil;&agrave;&aacute;&euml;&icirc;&ecirc;&oacute;&acirc;&agrave;&ograve;&egrave; &acirc;&sup3;&auml; &acirc;&ntilde;&ograve;&agrave;&iacute;&icirc;&acirc;&euml;&aring;&iacute;&iacute;&yuml; &ouml;&egrave;&ocirc;&eth;&egrave; v
+</span><span class="cpp1-space">      </span><span class="cpp1-reservedword">void</span><span class="cpp1-space"> UnBlockTo (</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> v) 
+           {blocks[v-</span><span class="cpp1-number">1</span><span class="cpp1-symbol">]--;} </span><span class="cpp1-comment">// &auml;&icirc;&ccedil;&acirc;&icirc;&euml;&egrave;&ograve;&egrave; &ntilde;&ograve;&agrave;&iacute;&icirc;&acirc;&egrave;&ograve;&egrave; &ouml;&egrave;&ocirc;&eth;&oacute; v
+</span><span class="cpp1-space">      </span><span class="cpp1-reservedword">void</span><span class="cpp1-space"> SetTo (</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> v) </span><span class="cpp1-comment">//&ntilde;&ograve;&agrave;&acirc;&egrave;&igrave;&icirc; &ouml;&egrave;&ocirc;&eth;&oacute; &Ograve;&sup2;&Euml;&Uuml;&Ecirc;&Egrave; &Acirc; &Iacute;&Oacute;&Euml;&Uuml;&Icirc;&Acirc;&Oacute; &Ecirc;&Euml;&sup2;&Ograve;&Egrave;&Iacute;&Ecirc;&Oacute;
+</span><span class="cpp1-space">           {V=v; free=</span><span class="cpp1-reservedword">false</span><span class="cpp1-symbol">; BlockTo(V);}
+      </span><span class="cpp1-reservedword">void</span><span class="cpp1-space"> SetHardTo (</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> v) 
+           {V=v; free=</span><span class="cpp1-reservedword">false</span><span class="cpp1-symbol">; 
+            </span><span class="cpp1-reservedword">for</span><span class="cpp1-space"> (</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> i=</span><span class="cpp1-number">0</span><span class="cpp1-symbol">; i&lt;</span><span class="cpp1-number">9</span><span class="cpp1-symbol">; i++) blocks[i]++;}
+      </span><span class="cpp1-reservedword">void</span><span class="cpp1-space"> ReSet () </span><span class="cpp1-comment">//&ntilde;&ograve;&agrave;&acirc;&egrave;&igrave;&icirc; 0 
+</span><span class="cpp1-space">           {UnBlockTo (V); free=</span><span class="cpp1-reservedword">true</span><span class="cpp1-symbol">; V=</span><span class="cpp1-number">0</span><span class="cpp1-symbol">;}
+      };
+
+</span><span class="cpp1-reservedword">class</span><span class="cpp1-space"> field {
+
+      cell M[</span><span class="cpp1-number">9</span><span class="cpp1-symbol">][</span><span class="cpp1-number">9</span><span class="cpp1-symbol">];
+      ifstream f1;
+      ofstream f2;
+      
+      </span><span class="cpp1-reservedword">void</span><span class="cpp1-space"> Fill (</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> r, </span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> c, </span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> K)
+      {
+         M[r][c].SetTo(K);  
+         </span><span class="cpp1-reservedword">for</span><span class="cpp1-space"> (</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> R=</span><span class="cpp1-number">0</span><span class="cpp1-symbol">; R&lt;</span><span class="cpp1-number">9</span><span class="cpp1-symbol">; R++) </span><span class="cpp1-reservedword">if</span><span class="cpp1-space"> (R!=r) M[R][c].BlockTo(K); 
+         </span><span class="cpp1-reservedword">for</span><span class="cpp1-space"> (</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> C=</span><span class="cpp1-number">0</span><span class="cpp1-symbol">; C&lt;</span><span class="cpp1-number">9</span><span class="cpp1-symbol">; C++) </span><span class="cpp1-reservedword">if</span><span class="cpp1-space"> (C!=c) M[r][C].BlockTo(K);
+         </span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> dr=r/</span><span class="cpp1-number">3</span><span class="cpp1-symbol">*</span><span class="cpp1-number">3</span><span class="cpp1-symbol">, dc=c/</span><span class="cpp1-number">3</span><span class="cpp1-symbol">*</span><span class="cpp1-number">3</span><span class="cpp1-symbol">;
+         </span><span class="cpp1-reservedword">for</span><span class="cpp1-space"> (</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> R=</span><span class="cpp1-number">0</span><span class="cpp1-symbol">; R&lt;</span><span class="cpp1-number">3</span><span class="cpp1-symbol">; R++)</span><span class="cpp1-comment">//&ecirc;&acirc;&agrave;&auml;&eth;&agrave;&ograve; &ccedil; &ecirc;&euml;&sup3;&ograve;&egrave;&iacute;&ecirc;&icirc;&thorn; rc
+</span><span class="cpp1-space">         </span><span class="cpp1-reservedword">for</span><span class="cpp1-space"> (</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> C=</span><span class="cpp1-number">0</span><span class="cpp1-symbol">; C&lt;</span><span class="cpp1-number">3</span><span class="cpp1-symbol">; C++) 
+              </span><span class="cpp1-reservedword">if</span><span class="cpp1-space"> ((R!=r)&amp;&amp;(C!=c)) M[dr+R][dc+C].BlockTo(K);
+       }
+       
+      </span><span class="cpp1-reservedword">void</span><span class="cpp1-space"> Free (</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> r, </span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> c, </span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> K)
+      {  M[r][c].ReSet();  
+         </span><span class="cpp1-reservedword">for</span><span class="cpp1-space"> (</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> R=</span><span class="cpp1-number">0</span><span class="cpp1-symbol">; R&lt;</span><span class="cpp1-number">9</span><span class="cpp1-symbol">; R++) </span><span class="cpp1-reservedword">if</span><span class="cpp1-space"> (R!=r) M[R][c].UnBlockTo(K); 
+         </span><span class="cpp1-reservedword">for</span><span class="cpp1-space"> (</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> C=</span><span class="cpp1-number">0</span><span class="cpp1-symbol">; C&lt;</span><span class="cpp1-number">9</span><span class="cpp1-symbol">; C++) </span><span class="cpp1-reservedword">if</span><span class="cpp1-space"> (C!=c) M[r][C].UnBlockTo(K);
+         </span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> dr=r/</span><span class="cpp1-number">3</span><span class="cpp1-symbol">*</span><span class="cpp1-number">3</span><span class="cpp1-symbol">, dc=c/</span><span class="cpp1-number">3</span><span class="cpp1-symbol">*</span><span class="cpp1-number">3</span><span class="cpp1-symbol">;
+         </span><span class="cpp1-reservedword">for</span><span class="cpp1-space"> (</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> R=</span><span class="cpp1-number">0</span><span class="cpp1-symbol">; R&lt;</span><span class="cpp1-number">3</span><span class="cpp1-symbol">; R++)</span><span class="cpp1-comment">//&ecirc;&acirc;&agrave;&auml;&eth;&agrave;&ograve; &ccedil; &ecirc;&euml;&sup3;&ograve;&egrave;&iacute;&ecirc;&icirc;&thorn; rc
+</span><span class="cpp1-space">         </span><span class="cpp1-reservedword">for</span><span class="cpp1-space"> (</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> C=</span><span class="cpp1-number">0</span><span class="cpp1-symbol">; C&lt;</span><span class="cpp1-number">3</span><span class="cpp1-symbol">; C++) 
+            </span><span class="cpp1-reservedword">if</span><span class="cpp1-space"> ((R!=r)&amp;&amp;(C!=c)) M[dr+R][dc+C].UnBlockTo(K);
+       }
+
+      </span><span class="cpp1-reservedword">void</span><span class="cpp1-space"> FillHard (</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> r, </span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> c, </span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> K)
+      {
+         M[r][c].SetHardTo(K);  
+         </span><span class="cpp1-reservedword">for</span><span class="cpp1-space"> (</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> R=</span><span class="cpp1-number">0</span><span class="cpp1-symbol">; R&lt;</span><span class="cpp1-number">9</span><span class="cpp1-symbol">; R++) </span><span class="cpp1-reservedword">if</span><span class="cpp1-space"> (R!=r) M[R][c].BlockTo(K); 
+         </span><span class="cpp1-reservedword">for</span><span class="cpp1-space"> (</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> C=</span><span class="cpp1-number">0</span><span class="cpp1-symbol">; C&lt;</span><span class="cpp1-number">9</span><span class="cpp1-symbol">; C++) </span><span class="cpp1-reservedword">if</span><span class="cpp1-space"> (C!=c) M[r][C].BlockTo(K);
+         </span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> dr=r/</span><span class="cpp1-number">3</span><span class="cpp1-symbol">*</span><span class="cpp1-number">3</span><span class="cpp1-symbol">, dc=c/</span><span class="cpp1-number">3</span><span class="cpp1-symbol">*</span><span class="cpp1-number">3</span><span class="cpp1-symbol">;
+         </span><span class="cpp1-reservedword">for</span><span class="cpp1-space"> (</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> R=</span><span class="cpp1-number">0</span><span class="cpp1-symbol">; R&lt;</span><span class="cpp1-number">3</span><span class="cpp1-symbol">; R++)</span><span class="cpp1-comment">//&ecirc;&acirc;&agrave;&auml;&eth;&agrave;&ograve; &ccedil; &ecirc;&euml;&sup3;&ograve;&egrave;&iacute;&ecirc;&icirc;&thorn; rc
+</span><span class="cpp1-space">         </span><span class="cpp1-reservedword">for</span><span class="cpp1-space"> (</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> C=</span><span class="cpp1-number">0</span><span class="cpp1-symbol">; C&lt;</span><span class="cpp1-number">3</span><span class="cpp1-symbol">; C++)
+             </span><span class="cpp1-reservedword">if</span><span class="cpp1-space"> ((R!=r)&amp;&amp;(C!=c)) {M[dr+R][dc+C].BlockTo(K);}
+       }
+
+      </span><span class="cpp1-reservedword">void</span><span class="cpp1-space"> Write()
+      {
+         </span><span class="cpp1-reservedword">for</span><span class="cpp1-space"> (</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> r=</span><span class="cpp1-number">0</span><span class="cpp1-symbol">; r&lt;</span><span class="cpp1-number">9</span><span class="cpp1-symbol">; r++)
+         {
+             f2&lt;&lt;M[r][</span><span class="cpp1-number">0</span><span class="cpp1-symbol">].V;
+         </span><span class="cpp1-reservedword">for</span><span class="cpp1-space"> (</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> c=</span><span class="cpp1-number">1</span><span class="cpp1-symbol">; c&lt;</span><span class="cpp1-number">9</span><span class="cpp1-symbol">; c++)
+         {
+             f2&lt;&lt;' '&lt;&lt;M[r][c].V;
+         }
+         f2&lt;&lt;endl;
+       }   
+      }
+
+      </span><span class="cpp1-reservedword">public</span><span class="cpp1-symbol">:
+             
+      field (</span><span class="cpp1-reservedword">char</span><span class="cpp1-symbol">* fn1, </span><span class="cpp1-reservedword">char</span><span class="cpp1-symbol">* fn2){
+            f1.open (fn1,ios::in);
+            f2.open (fn2,ios::out);
+            }       
+
+      ~field (){
+            f1.close ();
+            f2.close ();
+            }       
+       
+      </span><span class="cpp1-reservedword">void</span><span class="cpp1-space"> Process(</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> r, </span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> c)
+      {    </span><span class="cpp1-reservedword">if</span><span class="cpp1-space"> (c==</span><span class="cpp1-number">9</span><span class="cpp1-symbol">) {c=</span><span class="cpp1-number">0</span><span class="cpp1-symbol">; r++;}
+           </span><span class="cpp1-reservedword">if</span><span class="cpp1-space"> (r==</span><span class="cpp1-number">9</span><span class="cpp1-symbol">) {Write(); </span><span class="cpp1-reservedword">return</span><span class="cpp1-symbol">;}
+           
+           </span><span class="cpp1-reservedword">while</span><span class="cpp1-space"> ((r&lt;</span><span class="cpp1-number">9</span><span class="cpp1-symbol">)&amp;&amp;(!M[r][c].free)) </span><span class="cpp1-comment">//&oslash;&oacute;&ecirc;&agrave;&ordm;&igrave;&icirc; &acirc;&sup3;&euml;&uuml;&iacute;&oacute; &ecirc;&euml;&sup3;&ograve;&egrave;&iacute;&ecirc;&oacute;
+</span><span class="cpp1-space">           {
+               c++; </span><span class="cpp1-reservedword">if</span><span class="cpp1-space"> (c==</span><span class="cpp1-number">9</span><span class="cpp1-symbol">) {c=</span><span class="cpp1-number">0</span><span class="cpp1-symbol">; r++;}
+           }
+
+           </span><span class="cpp1-reservedword">if</span><span class="cpp1-space"> (r&lt;</span><span class="cpp1-number">9</span><span class="cpp1-symbol">) {
+                    </span><span class="cpp1-reservedword">for</span><span class="cpp1-space"> (</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> K=</span><span class="cpp1-number">1</span><span class="cpp1-symbol">; K&lt;=</span><span class="cpp1-number">9</span><span class="cpp1-symbol">; K++)
+                       </span><span class="cpp1-reservedword">if</span><span class="cpp1-space"> (M[r][c].Can(K)) {
+                          Fill(r,c,K);
+                          Process(r,c+</span><span class="cpp1-number">1</span><span class="cpp1-symbol">);
+                          Free(r,c,K);
+                       }
+                    }
+           </span><span class="cpp1-reservedword">else</span><span class="cpp1-space"> {Write(); </span><span class="cpp1-reservedword">return</span><span class="cpp1-symbol">;}         
+       }  
+          
+      </span><span class="cpp1-reservedword">void</span><span class="cpp1-space"> Read()
+      {
+         </span><span class="cpp1-reservedword">for</span><span class="cpp1-space"> (</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> r=</span><span class="cpp1-number">0</span><span class="cpp1-symbol">; r&lt;</span><span class="cpp1-number">9</span><span class="cpp1-symbol">; r++)
+         </span><span class="cpp1-reservedword">for</span><span class="cpp1-space"> (</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> c=</span><span class="cpp1-number">0</span><span class="cpp1-symbol">; c&lt;</span><span class="cpp1-number">9</span><span class="cpp1-symbol">; c++)
+         {
+             </span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> v; 
+             f1&gt;&gt;v;
+             </span><span class="cpp1-reservedword">if</span><span class="cpp1-space"> (v!=</span><span class="cpp1-number">0</span><span class="cpp1-symbol">) FillHard(r,c,v);
+         }
+       }   
+       
+};
+
+</span><span class="cpp1-reservedword">int</span><span class="cpp1-space"> main()
+{
+    field *F= </span><span class="cpp1-reservedword">new</span><span class="cpp1-space"> field(</span><span class="cpp1-string">&quot;sudoku.dat&quot;</span><span class="cpp1-symbol">, </span><span class="cpp1-string">&quot;sudoku.sol&quot;</span><span class="cpp1-symbol">);
+    F-&gt;Read();
+    F-&gt;Process(</span><span class="cpp1-number">0</span><span class="cpp1-symbol">,</span><span class="cpp1-number">0</span><span class="cpp1-symbol">);
+    </span><span class="cpp1-reservedword">return</span><span class="cpp1-space"> </span><span class="cpp1-number">0</span><span class="cpp1-symbol">;
+}
+
+</span></span>
+</code></pre>
+</body>
+</html>

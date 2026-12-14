@@ -1,0 +1,292 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html style="direction: ltr;" xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="uk"><head><title>Детальний приклад використання wxDev-C++ (закінчення)</title>
+
+<link rel="icon" href="Extended%20wxDev-C++%20Tutorial%20_%20wxDev-C++_files/favicon0.png" type="image/png" />
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<script type="text/javascript"> </script></head>
+<body>
+<h1>Детальний приклад використання wxDev-C++ (частина 3 з 3)</h1>
+<p> <em>Автор Dan Koga</em> (<a href="http://wxdsgn.sourceforge.net/?q=node/11">Читати
+оригінал статті "Extended wxDev-C++ Tutorial" на сайті
+http://wxdsgn.sourceforge.net</a>)</p>
+<p><em>Переклав Пилипчук О.П.</em></p><strong>Читати першу частину</strong><br /><strong>Читати другу частину</strong><br /><h2>Панель інструментів</h2>
+<p>В цьому уроці ми додамо панель інструментів з кнопкаи для
+операцій Cut (вирізати), Copy (копіювати) та Paste (вставити).<br />
+<br />
+Щоб додати панель інструментів:</p>
+<p>1. Переконайтесь, що виділена форма. Оберіть
+Toolbar в Control Filter.<br />
+<br />
+2. Клацніть ToolBar в списку елементів керування, а потім - у вікні
+програми.<br />
+<br />
+<img src="Extended%20wxDev-C++%20Tutorial%20_%20wxDev-C++_files/ToolBar0.jpg" alt="" /><br />
+<br />
+3. Змініть&nbsp;властивість IDName на <em>ID_TOOLBAR</em>.<br />
+<br />
+4. Змініть властивість&nbsp;Name на <em>m_pToolbar</em>.</p>
+<p>Скопіюйте перелічені файли з
+C:\Dev-Cpp\wx\samples\toolbar\bitmaps до каталогу з вашим проектом
+TidyText:<br />
+<br />
+- cut.bmp<br />
+<br />
+- copy.bmp<br />
+<br />
+- paste.bmp</p>
+<p>Ці малюнки будуть використані для кнопок.</p>
+<p>Щоб додати кнопку на панель інструментів:<br />
+<br />
+1. Клацніть ToolButton у списку елементів керування, а потім - на
+панелі інструментів.<br />
+<br />
+2. Оберіть властивість Active Bitmap, а потім клацніть кнопку з трьома
+крапками.<br />
+<br />
+2. Використайте&nbsp;Picture Editor щоб завантажити малюнок <em>cut.bmp</em>.<br />
+<br />
+2. Змініть такі властивості:<br />
+<br />
+- IDName на <em>ID_TB_CUT</em>.<br />
+<br />
+- IDValue на таке ж значення, як у ID_EDIT_CUT.<br />
+<br />
+Якщо для інструментальної кнопки використане таке ж значення, як
+у відповідного елемента меню, буде викликатись той самий обробник
+події. Не потрібно додавати для кнопки окремого запису в таблицю подій.<br />
+<br />
+- Label на <em>Cut</em>.<br />
+<br />
+- ToolTip на <em>Cut Ctrl+X</em></p>
+<p><strong>Підказка:</strong> Щоб під кнопкою
+відображався підпис (Label), змініть wxTB_TEXT Toolbar Style на True.</p>
+<p>Повторіть пеопередні кроки, щоб додати кнопки Copy та Paste.<br />
+<br />
+<img src="Extended%20wxDev-C++%20Tutorial%20_%20wxDev-C++_files/ToolBarB.jpg" alt="" /><br />
+<br />
+Не турбуйтесь, що кнопки виглядають "обрубаними": коли ви відкомпілюєте
+й запустите програму, вони матимуть нормальний вигляд.</p>
+<p>Відкомпілюйте та запустіть програму, перевірте дію кнопок
+редагування. Перегляньте файли з програмним кодом, щоб побачити, який
+код wx-Devcpp додав для підтримки панелі інструментів та кнопок.</p>
+<h2>Буфер обміну</h2>
+<p>Щоб отримати доступ до буфера обміну, скористаємось двома
+wxWidgets-класами: <em>wxClipboard</em>
+та <em>wxTextDataObject</em>. Середовище підтримує
+глобальний примірник класу <em>Буфер обміну</em> - <em>wxTheClipboard</em>.
+Ми
+передаватимемо у wxTheClipboard об'єкт типу wxTextDataObject, який
+отримуватиме текст з буфера обміну або міститиме текст для вміщення до
+буфера.</p>
+<p>Перш за все, нам потрібен елемент підменю та інструментальна
+кнопка для вибору команди очищення тексту в буфері обміну. Додамо
+елемент до меню Edit. Ви можете обрати власний малюнок для кнопки на
+панелі інструментів або використати цей <img src="Extended%20wxDev-C++%20Tutorial%20_%20wxDev-C++_files/star0000.bmp" alt="" />.</p>
+<p>Зміна меню Edit:<br />
+<br />
+1. Відкрийте редактор меню та виберіть меню Edit.<br />
+<br />
+2. Виберіть Create Submenu (Створити підменю).<br />
+<br />
+3. Виберіть <em>Seperator </em>у розкривному
+списку Type (Тип).<br />
+<br />
+<img src="Extended%20wxDev-C++%20Tutorial%20_%20wxDev-C++_files/Seperato.jpg" alt="" /><br />
+<br />
+4. Виберіть Apply.<br />
+<br />
+5. Виберіть Create Submenu.<br />
+<br />
+6. Заповніть поля наведеними даними:<br />
+<br />
+- Caption: <em>C&amp;lean Clipboard\tCtrl+T</em>.<br />
+<br />
+- ID Name: <em>ID_EDIT_CLEAN_CLIPBOARD</em>.<br />
+<br />
+- Hint: <em>Clean clipboard contents</em>.<br />
+<br />
+- Bitmaps: клацніть Browse та завантажте зображення зірки.<br />
+<br />
+- OnMenu handler: <em>OnCleanClipboard</em>.<br />
+<br />
+- OnUpdateUI handler: <em>OnUpdateUICleanClipboard</em><br />
+<br />
+7. Клацніть Apply, потім OK.</p>
+<p>Зверніть увагу, що ми додали малюнок до елемента підменю.</p>
+<p>Додайте кнопку на панель інструментів:<br />
+<br />
+1. Виберіть Toolbar у Control Filter.<br />
+<br />
+2. Виберіть Separator у списку елементів керування, потім клацніть
+панель інструментів.<br />
+<br />
+<img src="Extended%20wxDev-C++%20Tutorial%20_%20wxDev-C++_files/ToolbarS.jpg" alt="" /><br />
+<br />
+3. Виберіть ToolButton&nbsp;у списку елементів керування, потім
+клацніть панель інструментів.<br />
+<br />
+4. Завантажте зображення зірки для кнопки.<br />
+<br />
+5. Змініть такі властивості:<br />
+<br />
+- IDName: <em>ID_TB_CLEAN_CLIPBOARD</em><br />
+<br />
+- IDValue: таке ж знгачення, як для підменю Clean Clipboard.<br />
+<br />
+- Label: <em>Clean</em><br />
+<br />
+- ToolTip: <em>Clean clipboard</em><br />
+<br />
+Необхідно додати програмний код до файлу TidTextFrm.cpp.</p>
+<p><code>#include
+&lt;wx/clipbrd.h&gt;<br />
+<br />
+#include
+&lt;wx/dataobj.h&gt;<br />
+<br />
+#include
+&lt;wx/string.h&gt;</code></p>
+<p>Переконайтесь, що рядки додані за межами<em></em>
+блоку директив&nbsp;<code>include</code>
+згенерованих wx-Devcpp.</p>
+<p>Додайте такий рядок до OnUpdateUICleanClipboard:<br />
+<br />
+<code>event.Enable(wxTheClipboard-&gt;IsSupported(wxDF_TEXT));</code></p>
+<p>Додайте такі рядки до OnCleanClipboard:<br />
+<br />
+<code>if
+(wxTheClipboard-&gt;Open())<br />
+<br />
+{<br />
+<br />
+&nbsp; &nbsp; // Отримати
+текст з буфера обміну<br />
+<br />
+&nbsp; &nbsp; wxTextDataObject textData;<br />
+<br />
+&nbsp; &nbsp; wxTheClipboard-&gt;GetData(textData);<br />
+<br />
+&nbsp; &nbsp; wxTheClipboard-&gt;Close();<br />
+<br />
+&nbsp; &nbsp;<br />
+<br />
+&nbsp; &nbsp; // Очистити
+текст<br />
+<br />
+&nbsp; &nbsp; wxString text(textData.GetText());<br />
+<br />
+&nbsp; &nbsp; text.Replace("&gt;",
+"");<br />
+<br />
+&nbsp; &nbsp;<br />
+<br />
+&nbsp; &nbsp; // Показати
+очищений текст у текстовому полі та помістити його<br />
+<br />
+&nbsp; &nbsp; // в буфер
+обміну.<br />
+<br />
+&nbsp; &nbsp; m_pEditControl-&gt;SetValue(text);<br />
+<br />
+&nbsp; &nbsp; m_pEditControl-&gt;Copy();<br />
+<br />
+}</code></p>
+<p>Відкомпілюйте та запустіть програму. Помістіть довільний текст
+до буфера обміну та очистіть його.</p>
+<h2>Діалогове вікно</h2>
+<p>У цьому останньому уроці ми побудуємо просте діалогове вікно,
+яке дозволить користувачеві ввести символи для видалення з тексту, що в
+буфері обміну.</p>
+<p>Щоб створити нове діалогове вікно:<br />
+<br />
+1. Виберіть File | New | New wxDialog.<br />
+<br />
+2. У діалоговому вікні New wxWidgets Form виберіть Yes, щоб додати його
+до проекту.<br />
+<br />
+3. У діалоговому вікні Create New wxWidgets Dialog:<br />
+<br />
+- Class Name: OptionsDlg<br />
+<br />
+- File name: OptionsDlg<br />
+<br />
+- Title: Options Dialog<br />
+<br />
+- Default Style: Uncheck <em>Min Button</em><br />
+<br />
+4.Виберіть Create.&nbsp;</p>
+<p><strong>Зауваження:</strong> У вікні редагування
+wx-Devcpp форма містить кнопки системного меню, згортання, розгортання
+та закривання, незалежно від обраного стилю.<br />
+<br />
+- Змініть властивість IDName&nbsp;на ID_OPTIONS_DLG</p>
+<p>Додайте елементи керування до вікна Options Dialog:<br />
+<br />
+1. Виберіть Controls у Control Filter.<br />
+<br />
+2. Додайте елемент керування StaticText у лівому верхньому куті.<br />
+<br />
+3. Змініть&nbsp; властивість Label на <em>Remove characters:</em>.<br />
+<br />
+4. Нижче додайте елемент керування Edit.<br />
+<br />
+5. Змініть&nbsp;властивість Font на Arial 10 пунктів.<br />
+<br />
+6. Видаліть значення властивості Text.<br />
+<br />
+7. Додайте елемент керування Button під текстовим полем.<br />
+<br />
+8. Змініть властивість &amp;Default на True, властивість IDName на
+wxID_OK,&nbsp; властивість IDValue на 5100, властивість Label на OK<br />
+<br />
+<strong>Зауваження:</strong> wxID_OK - стандартний
+ідентифікатор, що надається wxWidgets. Його значення встановлене рівним
+5100.<br />
+<br />
+9. Додайте елемент Button поряд з кнопкою OK.<br />
+<br />
+10. Змініть властивість IDName на wxID_CANCEL, властивість IDValue на
+5101 та&nbsp;властивість Label на Cancel.</p>
+<p>Після цього форма Options Dialog виглядатиме приблизно так:<br />
+<br />
+<img src="Extended%20wxDev-C++%20Tutorial%20_%20wxDev-C++_files/OptionsD.jpg" alt="" /></p>
+<p>Необхідно додати пункт меню та код для відображення діалогу.</p>
+<p>Додання підтримки діалогу:<br />
+<br />
+1. Додайте підменю <em>Options</em> до меню Edit та
+створіть обробник події <em>OnEditOptions</em>.<br />
+<br />
+2. Введіть у функцію-обробник такий код:<br />
+<br />
+<code>OptionsDlg optionsdlg(this);<br />
+optionsdlg.WxEdit1-&gt;SetValue(m_RemoveChars);<br />
+if (optionsdlg.ShowModal() == wxID_OK)<br />
+&nbsp; &nbsp; m_RemoveChars =
+optionsdlg.WxEdit1-&gt;GetValue();</code><br />
+<br />
+3. Додайте до класу TidyTextFrm змінну-член <em>m_RemoveChars</em>
+типу <em>wxString</em>.<br />
+<br />
+4. Ініціалізуйте її значенням "&gt;".</p>
+<p>Нарешті, потрібно модифікувати обробник події
+OnCleanClipboard, щоб видалявся кожен з символів m_RemoveChars, а не
+цілий рядок. В OnCleanClipboard замініть рядок</p>
+<p><code>text.Replace("&gt;",
+"");</code></p>
+<p>таким кодом</p>
+<p><code>if (!m_RemoveChars.IsEmpty())<br />
+{<br />
+&nbsp; &nbsp; wxString str;<br />
+&nbsp; &nbsp; for
+(size_t index = 0;
+index &lt; m_RemoveChars.Len(); index++)<br />
+&nbsp; &nbsp; {<br />
+&nbsp; &nbsp; &nbsp; &nbsp; str = m_RemoveChars[index];<br />
+&nbsp; &nbsp; &nbsp; &nbsp; text.Replace(str.c_str(),
+"");<br />
+&nbsp; &nbsp; }<br />
+}</code></p>
+<p>Відкомпілюйте та запустіть програму.<br />
+<br />
+Сподіваюсь, цей приклад допоміг зробити перші кроки в опануванні
+wx-Devcpp та wxWidgets. </p><strong></strong><br /></body></html>

@@ -1,0 +1,664 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html style="direction: ltr;" xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="uk"><head><title>Приклад використання wxDev-C++</title>
+
+<link rel="icon" href="Extended%20wxDev-C++%20Tutorial%20_%20wxDev-C++_files/favicon0.png" type="image/png" />
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<script type="text/javascript"> </script>
+</head>
+<body>
+<h1>Детальний приклад використання wxDev-C++</h1>
+<p> <em>Автор Dan Koga</em> (<a href="http://wxdsgn.sourceforge.net/?q=node/11">Читати
+оригінал статті "Extended wxDev-C++ Tutorial" на сайті
+http://wxdsgn.sourceforge.net</a>)</p>
+<p><em>Переклав Пилипчук О.П.</em></p>
+<h2>Вступ</h2>
+<p>Цей приклад продемонструє вам, як створити програму,
+використовуючи
+<strong>wx-Devcpp</strong> та <strong>wxWidgets</strong>. wx-Devcpp - розширення Dev-C++, відкритого
+інтегрованого середовища розробки для C/C++. wx-Devcpp включає
+візуальний дизайнер форм, що дозволяє легко створювати програмні та
+діалогові&nbsp;вікна та розміщувати в них елементи керування.
+wxWidgets
+відкрита багатоплатформенна C++-бібліотека елементів для побудови
+графічного інтерфейсу користувача.</p>
+<p>Ми побудуємо програму <strong>Tidy Text</strong>, яка видаляє всі символи
+"&gt;" (або інші) з тексту, що в буфері обміну. Наприклад, з тексту
+електронного листа, який був пересланий кілька разів. Tidy Text
+робитиме таке:</p>
+<p>- скопіює текст з буферу обміну;<br />
+- видалить з нього всі входження заданого набору символів;<br />
+- відобразить очищений текст у вікні редагування;<br />
+-&nbsp;скопіює очищений текст в буфер обміну.</p>
+<p>Tidy Text міститиме типові елементи графічного інтерфейсу
+користувача - масштабовне вікно програми, меню, панель інструментів,
+вікно редагування та рядок стану. Також буде створене діалогове вікно
+для введення опцій програми.</p>
+<p>Якщо у вас не встановлено wx-DevCpp, можна завантажити
+програму з <a href="http://wxdsgn.sourceforge.net/">домашньої
+сторінки</a>. Встановлення програми не викликає проблем.</p>
+<h2>Зауваження щодо
+встановлення</h2>
+<p>- я раджу встановлювати у папку, запропоновану програмою
+(C:\Dev-Cpp) оскільки є повідомлення про проблеми, що виникають при
+встановленні у папку, шлях до якої містить пропуски.<br />
+<br />
+- бета-версія 6.8 має невеликий недолік&nbsp;- якщо змінити каталог
+користувача (User's
+Default Directory) (Tools | Environment Options | Files &amp;
+Directories tab) потрібно також вказати каталог ресурсів проекту
+(Project | Project Options | Directories tab | Resource Directories).
+Якщо залишити список порожнім, то компілятор ресурсів може не знайти
+деяких файлів і компіляція припиниться з повідомленням про помилку 255
+або 1. Вкажуть каталог C:\Dev-Cpp\include (якщо ви не змінили каталог
+при встановленні). Розробники працюють над проблемою і вона буде
+виправлена в наступному релізі.</p>
+<h2>Новий проект</h2>
+<p>Щоб створити новий проект:<br />
+<br />
+1. Оберіть File | New | Project. З'явиться діалог New Project.<br />
+<br />
+<img src="Extended%20wxDev-C++%20Tutorial%20_%20wxDev-C++_files/NewProje.jpg" alt="" /><br />
+<br />
+2. Переконайтесь, що вибрана вкладка Basic і виберіть wxWidgets Frame.
+В текстове поле Name введіть TidyText (без пропусків). Виберіть Ok.<br />
+<br />
+3. wx-Devcpp відобразить діалогове вікно вибору файлу Create New
+Project. Відшукайте каталог, до якого wx-Devcpp має зберегти файли
+проекту, або створіть новий і виберіть його. Виберіть
+Save.<br />
+<br />
+4. wx-Devcpp відобразить діалог Create New Project - wxWidgets Frame.<br />
+<br />
+<img src="Extended%20wxDev-C++%20Tutorial%20_%20wxDev-C++_files/CreateNe.jpg" alt="" /><br />
+<br />
+5. В поле Title (Назва) введіть Tidy Text (зверніть увагу на пропуск).
+Це назва, яка буде показана в заголовку вікна програми.<br />
+<br />
+6. Можна ввести ім'я в поле&nbsp;Author (Автор). Ім'я буде включене
+в код програми.<br />
+<br />
+7. В секції Default Styles (Типовий стиль), додатково виберіть Resize
+Border (Масштабовна межа) та Max Button (Кнопка Розгорнути). Це стиль,
+який буде застосований до вікна програми. Виберіть Create.<br />
+<br />
+8. Виберіть Project | Project Options (Параметри проекту).
+Переконайтесь, що обрана вкладка General (Загальні).<br />
+<br />
+<img src="Extended%20wxDev-C++%20Tutorial%20_%20wxDev-C++_files/ProjectO.jpg" alt="" /><br />
+<br />
+9. В секції Icon (Значок) клацніть кнопку Library (Бібліотека).<br />
+<br />
+10. У вікні Icon Library (Бібліотека значків) двічі клацніть значок
+Editor. Це буде значок програми. Виберіть OK у діалозі Project Options.
+wx-Devcpp скопіює файл значка до каталогу проекту.<br />
+<br />
+11. На вкладці Properties клацніть властивість Icon, а потім кнопку з
+трьома крапками.<br />
+<br />
+<img src="Extended%20wxDev-C++%20Tutorial%20_%20wxDev-C++_files/EditFram.jpg" alt="" /><br />
+<br />
+12. В діалозі&nbsp;Picture Editor клацніть кнопку&nbsp;Load.<br />
+<br />
+13. У діалозі Open виберіть файл <em>TidyText.ico</em> і
+виберіть кнопку Open (Відкрити).<br />
+<br />
+14. Виберіть кнопку OK в діалозі Picture Editor.<br />
+<br />
+Це значок, що відображатиметься в заголовку вікна програми. Розміри
+значка будуть змінені так, щоб він помістився в заголовку.<br />
+<br />
+<strong>Зауваження:</strong> Після зміни розмірів значок
+може виявитись
+занадто темним. Якщо ви хочете мати світліший значок в загололвку,
+можете використати цей <img src="Extended%20wxDev-C++%20Tutorial%20_%20wxDev-C++_files/SmlIcon0.png" alt="" />. Просто клацніть правою кнопкою і збережіть його.</p>
+<p>wx-Devcpp створює всі файли, потрібні для компіляції і запуску
+порожньої програми. Випробуйте це, натиснувши F9
+(Execute | Compile &amp; Run або Виконати | Скомпілювати і
+виконати).</p>
+<p><strong>Зауваження:</strong> Якщо ви отримали таку
+помилку:<br />
+<br />
+<code>C:\Dev-Cpp\Projects\TidyText\Makefile.win<br />
+<br />
+[Build Error]&nbsp; [TidyText_private.res] Error 255</code><br />
+<br />
+перевірте запис про каталог ресурсів проекту (Project | Project
+Options
+| Directories tab | Resource Directories tab або Проект | Параметри
+проекту | вкладка Файли/каталоги | вкладка Каталоги ресурсів).
+Переконайтесь, що вказано каталог C:\Dev-Cpp\include. Якщо ні - оберіть
+каталог, використавши текстове поле, потім виберіть&nbsp;Replace
+(Замінити).<br />
+</p>
+<h2>Рядок стану</h2>
+<p>Ми маємо діючий скелет програми. Спочатку додамо простий
+елемент -
+рядок стану. При цьому ви ознайомитесь з основами використання
+дизайнера форм wx-Devcpp.</p>
+<p>Щоб додати рядок стану:<br />
+<br />
+1. У розкривному списку Control Filter, розміщеному в робочому полі
+праворуч над списком всіх елементів керування, виберіть Controls.<br />
+<br />
+<img src="Extended%20wxDev-C++%20Tutorial%20_%20wxDev-C++_files/FilterSe.jpg" alt="" /><br />
+<br />
+<strong>Зауваження:</strong> Список елементів керування
+відображається лише при редагуванні вікна.<br />
+<br />
+2. Клацніть StatusBar.<br />
+<br />
+<img src="Extended%20wxDev-C++%20Tutorial%20_%20wxDev-C++_files/StatusBa.jpg" alt="" /><br />
+<br />
+3. Потім клацніть вікно форми Tidy Text.<br />
+<br />
+<img src="Extended%20wxDev-C++%20Tutorial%20_%20wxDev-C++_files/AppStatu.jpg" alt="" /><br />
+<br />
+wx-Devcpp додасть рядок стану внизу вікна програми.<br />
+<br />
+Зверніть увагу на символи [*] перед іменами деяких файлів на
+вкладках. Це означає, що файл був змінений. wx-Devcpp додав змінну-член
+(WxStatusBar1) до класу TidyTextFrm та код, щоб створити рядок стану.<br />
+<br />
+4. Переконайтесь, що обрано рядок стану (клацніть його, щоб обрати, або
+скористайтесь розкривним списком над вкладками Properties/Events
+(Властивості/Події)). Ви можете дізнатись, який елемент керування
+обрано, за вісьмома квадратними маркерами зміни розмірів навколо
+елементу керування.<br />
+<br />
+5. Клацніть властивість Name (Ім'я) на вкладці Property. Змініть Name
+на m_pStatusBar.<br />
+<br />
+<img src="Extended%20wxDev-C++%20Tutorial%20_%20wxDev-C++_files/NameProp.jpg" alt="" /><br />
+<br />
+Властивість Name - це ім'я змінної-члена, створеної wx-Devcpp. Я
+позначаю змінну-член префіксом&nbsp;"m_" і "p", якщо змінна містить
+вказівник, як це є в нашому випадку.<br />
+<br />
+6. Клацніть властивість IDName та змініть її на&nbsp;ID_STATUSBAR.<br />
+<br />
+wx-Devcpp надає&nbsp; IDName числове значення (IDValue) і
+використовує
+це значення щоб ідентифікувати кожен з елементів керування у вікні.
+Ім'я та значення визначені в описі класу вікна.</p>
+<p>wx-Devcpp спрощує додавання та редагування елементів
+керування. Крім
+того, додається та модифікується необхідний для елементів керування код.</p>
+<h2>Рядок меню</h2>
+<p>В цьому уроці ми додамо рядок меню, меню та елементи меню.</p>
+<p>Щоб додати рядок меню:<br />
+<br />
+1. У розкривному списку Control Filter оберіть Menu.<br />
+<br />
+2. Клацніть елемент MenuBar.<br />
+<br />
+3. Клацніть вікно&nbsp;Tidy Text.<img src="image.php?id=6887f11bf622cce7383a2a8ba2bdebc40b6b8faa.eg/MenuBarIcon.jpg%22%20width=%22327%22%20height=%22236%22%20border=%220" alt="" /><br />
+<br />
+<strong>Порада:</strong> Ви можете змінити розмір форми,
+перетягуючи
+межу або кут, як у звичайних вікон. При перетягуванні зміняться
+властивості Height (Висота) та Width (Ширина). Я зробив форму меншою,
+щоб зберегти місце на цій сторінці.<br />
+<br />
+wx-Devcpp відображає на формі значок MenuBar. Наразі немає можливості
+редагувати меню візуально. Для редагування використовується діалогове
+вікно.<br />
+<br />
+4. Клацніть властивість Name і введіть m_pMenuBar</p>
+<h3>Щоб відредагувати рядок
+меню:</h3>
+<p>1. На панелі&nbsp;Properties (Властивості) клацніть
+властивість Menu Items, а потім кнопку з трьома крапками.<img src="image.php?id=6887f11bf622cce7383a2a8ba2bdebc40b6b8faa.eg/SelMenuItems.jpg%22%20width=%22267%22%20height=%22165%22%20border=%220" alt="" /><br />
+<br />
+2. wx-Devcpp відобразить діалог Menu Item Editor (Редактор елементів
+меню).<img src="image.php?id=6887f11bf622cce7383a2a8ba2bdebc40b6b8faa.eg/MenuItemEditorDlg.jpg%22%20width=%22728%22%20height=%22478%22%20border=%220" alt="" /><br />
+<br />
+3. Клацніть кнопку Add Item (Додати елемент).<br />
+<br />
+4. У текстове поле Caption (Назва) введіть текст&nbsp;<em>&amp;File</em>.<br />
+<br />
+Символ "&amp;" перед "F" визначає швидку клавішу, яку
+wx-Devcpp пов'яже з елементом меню. Коли користувач натисне Alt+F,
+відобразиться меню
+File.<br />
+<br />
+5. У текстове поле ID Name введіть&nbsp;<em>ID_MENU_FILE</em>.<br />
+<br />
+wx-Devcpp використовує значення ID Name та ID Value, щоб ідентифікувати
+елементи меню.<br />
+<br />
+6. Клацніть кнопку Apply (Застосувати).<br />
+<br />
+7. Клацніть кнопку Create Submenu (Створити підменю).<br />
+<br />
+8. У текстове поле Caption введіть <em>E&amp;xit\tCtrl+Q</em><br />
+<br />
+"\tCtrl+Q" визначає комбінацію клавіш і буде зображене в правій частині
+елемента меню.<br />
+<br />
+9. У текстове поле&nbsp;ID Name введіть <em>ID_FILE_EXIT</em><br />
+<br />
+10. У текстове поле Hint (Підказка) введіть <em>Quit this program</em><br />
+<br />
+Текст підказки буде показаний в рядку стану, коли елемент меню буде
+підсвічений.<br />
+<br />
+11. В секції Events (Події) клацніть кнопку Create (Створити) поряд з
+розкривним списком OnMenu.<br />
+<br />
+12. З'явиться діалог Confirm (Підтвердити) з повідомленням про
+необхідність зберегти файли. Клацніть Yes, щоб зберегти файли.<br />
+<br />
+13. З'явиться діалог New Function (Нова функція). В текстове поле
+Create New Function? (Створити нову функцію?) введіть <em>OnFileExit</em>.
+Клацніть Ok.<br />
+<br />
+14. В діалогу Menu Item Editor клацніть Apply (Застосувати).<br />
+<br />
+15. Клацніть Ok.<br />
+<br />
+16. Клацніть вкладку Classes (Класи) на панелі Project Manager.<br />
+<br />
+<img src="image.php?id=6887f11bf622cce7383a2a8ba2bdebc40b6b8faa.eg/ClassBrowser.jpg%22%20width=%22264%22%20height=%22270%22%20border=%220" alt="" />Вкладка
+Classes відображає Class Browser (Провідник класів). Провідник класів
+відображає класи та їх члени: функції та змінні. Клацнувши назву
+члена-функції можна побачити її реалізацію. Якщо члени класу не
+показані, клацніть "+".<br />
+<br />
+Клацніть OnFileExit - функцію-член класу&nbsp;TidyTextFrm.<br />
+<br />
+Додайте до тіла функції такий рядок:<br />
+<br />
+<code>Close();</code></p>
+<p>В&nbsp;наступних уроках ми в такий самий спосіб додамо
+інші меню. Натисніть F9&nbsp;переконайтесь, що меню діє, як описано.</p>
+<p>wx-Devcpp непомітно виконав за вас декілька задач:</p>
+<p>- додав код для створення рядка та елементів меню.<br />
+<br />
+- додав функцію обробник подій.<br />
+<br />
+- створив записи в таблиці подій форми TidyTextFrm's, щоб зв'язати
+подію "Вибір меню" та функцію-обробник події.</p>
+<p>Таблиці подій (Event Tables) пов'язують події, такі як дії
+мишею,
+вибір&nbsp;меню та системні події, з функціями-членами класу.
+Наприклад, коли користувач вибере пункт меню File | Exit menu, через
+таблицю подій буде встановлено зв'язок з функцією-членом OnFileExit, і
+саме вона буде викликана.</p>
+<h2>Текстове поле</h2>
+<p>Встановимо у вікні програми багаторядкове текстове поле.
+Текстове
+поле підтримує основні можливості редагування - вирізання, копіювання,
+вставляння і обмежене скасування.</p>
+<p>Щоб додати текстове поле:<br />
+<br />
+1. Перейдіть до зображення форми вікна програми.&nbsp;У розкривному
+списку Control Filter оберіть Controls.<br />
+<br />
+2. Клацніть Edit (Текстове поле), а потім - форму.<br />
+<br />
+<img src="Extended%20wxDev-C++%20Tutorial%20_%20wxDev-C++_files/EditCont.jpg" alt="" /><br />
+<br />
+3. На панелі Properties (Властивості), клацніть "+" поряд з властивістю
+Edit Style, щоб побачити доступні стилі.<br />
+<br />
+4. Оберіть стиль wxTE_MULTILINE (багаторядковий) та змініть значення
+на&nbsp;<em>True</em> (Так).<br />
+<br />
+5. Оберіть властивість Font (Шрифт). Клацніть кнопку з трьома крапками.
+В діалоговому вікні Font виберіть <em>Arial 10 пунктів</em>.<br />
+<br />
+6. Оберіть властивість IDName та введіть <em>ID_EDIT_CONTROL</em>.<br />
+<br />
+7.&nbsp;Оберіть властивість Name та введіть <em>m_pEditControl</em>.<br />
+<br />
+8.&nbsp;Оберіть властивість Text і видаліть текст.<br />
+<br />
+Це текст, який буде показаний у текстовому полі спочатку, а нам не
+потрібно ніякого тексту.</p>
+<p><strong>Зауваження:</strong> wx-Devcpp
+використовує назву Edit і я
+зробив так само, хоча, якщо ви переглянете вихідний код,&nbsp; то
+не побачите класу EditControl. Клас wxWidget має назву wxTextCtrl.</p>
+<p>Натисніть F9, щоб скомпілювати та запустити програму. Ви
+можете
+вводити текст та редагувати його, використовуючи Ctrl+X (вирізати),
+Ctrl+C (копіювати) та Ctrl+V (вставити), незважаючи на відсутність
+відповідних команд меню. Ми додамо їх пізніше.</p>
+<h3>Додавання елементів меню:</h3>
+<p>1. Відкрийте редактор меню і виберіть Add Item (додати
+елемент).<br />
+<br />
+<strong>Зауваження:</strong> У редакторі меню є помилка.
+Якщо новий
+елемент відображається як підлеглий елемент меню File - проігноруйте
+це. Новий елемент насправді буде створений на тому ж рівні, що й меню
+File.<br />
+<br />
+2. Введіть таке і клацніть Apply:<br />
+<br />
+- Caption: <em>&amp;Edit</em><br />
+<br />
+- ID Name: <em>ID_MENU_EDIT</em><br />
+<br />
+3. Клацніть Create Submenu (Створити підменю).<br />
+<br />
+4. Введіть таке:<br />
+<br />
+- Caption: <em>Cu&amp;t\tCtrl+X</em><br />
+<br />
+- ID Name: <em>ID_EDIT_CUT</em><br />
+<br />
+- Hint: <em>Cut selection to clipboard</em><br />
+<br />
+5. Клацніть кнопку Create для події OnMenu.<br />
+<br />
+6. Створіть функцію з ім'ям <em>OnEditCut</em>.<br />
+<br />
+7. Клацніть кнопку Create для події OnUpdateUI.<br />
+<br />
+8.&nbsp;Створіть функцію з ім'ям <em>OnUpdateUIEditCut</em>.<br />
+<br />
+Функція-обробник події OnUpdateUI викликається, щоб надати
+програмі можливість керувати елементаими: зимінювати доступність,
+знімати й ставити прапорці тощо.<br />
+<br />
+9. Клацніть Apply.</p>
+<p>Повторіть кроки 3 - 9 щоб створити елементи підменю
+Copy та Paste.<br />
+<br />
+До кожного з обробників подій потрібно додати код:</p>
+<p>- до OnEditCut додайте <em>m_pEditControl-&gt;Cut();</em><br />
+<br />
+- до OnEditCopy&nbsp;додайте <em>m_pEditControl-&gt;Copy();</em><br />
+<br />
+- до OnEditPaste&nbsp;додайте <em>m_pEditControl-&gt;Paste();</em><br />
+<br />
+- до OnUpdateUIEditCut додайте <em>event.Enable(m_pEditControl-&gt;CanCut());</em><br />
+<br />
+- до OnUpdateUIEditCopy&nbsp;додайте <em>event.Enable(m_pEditControl-&gt;CanCopy());</em><br />
+<br />
+- до OnUpdateUIEditPaste&nbsp;додайте <em>event.Enable(m_pEditControl-&gt;CanPaste());</em></p>
+<p>Відкомпілюйте та запустіть програму. Перевірте засоби
+редагування.</p>
+<h2>Панель інструментів</h2>
+<p>В цьому уроці ми додамо панель інструментів з кнопкаи для
+операцій Cut (вирізати), Copy (копіювати) та Paste (вставити).<br />
+<br />
+Щоб додати панель інструментів:</p>
+<p>1. Переконайтесь, що виділена форма. Оберіть
+Toolbar в Control Filter.<br />
+<br />
+2. Клацніть ToolBar в списку елементів керування, а потім - у вікні
+програми.<br />
+<br />
+<img src="Extended%20wxDev-C++%20Tutorial%20_%20wxDev-C++_files/ToolBar0.jpg" alt="" /><br />
+<br />
+3. Змініть&nbsp;властивість IDName на <em>ID_TOOLBAR</em>.<br />
+<br />
+4. Змініть властивість&nbsp;Name на <em>m_pToolbar</em>.</p>
+<p>Скопіюйте перелічені файли з
+C:\Dev-Cpp\wx\samples\toolbar\bitmaps до каталогу з вашим проектом
+TidyText:<br />
+<br />
+- cut.bmp<br />
+<br />
+- copy.bmp<br />
+<br />
+- paste.bmp</p>
+<p>Ці малюнки будуть використані для кнопок.</p>
+<p>Щоб додати кнопку на панель інструментів:<br />
+<br />
+1. Клацніть ToolButton у списку елементів керування, а потім - на
+панелі інструментів.<br />
+<br />
+2. Оберіть властивість Active Bitmap, а потім клацніть кнопку з трьома
+крапками.<br />
+<br />
+2. Використайте&nbsp;Picture Editor щоб завантажити малюнок <em>cut.bmp</em>.<br />
+<br />
+2. Змініть такі властивості:<br />
+<br />
+- IDName на <em>ID_TB_CUT</em>.<br />
+<br />
+- IDValue на таке ж значення, як у ID_EDIT_CUT.<br />
+<br />
+Якщо для інструментальної кнопки використане таке ж значення, як
+у відповідного елемента меню, буде викликатись той самий обробник
+події. Не потрібно додавати для кнопки окремого запису в таблицю подій.<br />
+<br />
+- Label на <em>Cut</em>.<br />
+<br />
+- ToolTip на <em>Cut Ctrl+X</em></p>
+<p><strong>Підказка:</strong> Щоб під кнопкою
+відображався підпис (Label), змініть wxTB_TEXT Toolbar Style на True.</p>
+<p>Повторіть пеопередні кроки, щоб додати кнопки Copy та Paste.<br />
+<br />
+<img src="Extended%20wxDev-C++%20Tutorial%20_%20wxDev-C++_files/ToolBarB.jpg" alt="" /><br />
+<br />
+Не турбуйтесь, що кнопки виглядають "обрубаними": коли ви відкомпілюєте
+й запустите програму, вони матимуть нормальний вигляд.</p>
+<p>Відкомпілюйте та запустіть програму, перевірте дію кнопок
+редагування. Перегляньте файли з програмним кодом, щоб побачити, який
+код wx-Devcpp додав для підтримки панелі інструментів та кнопок.</p>
+<h2>Буфер обміну</h2>
+<p>Щоб отримати доступ до буфера обміну, скористаємось двома
+wxWidgets-класами: <em>wxClipboard</em>
+та <em>wxTextDataObject</em>. Середовище підтримує
+глобальний примірник класу <em>Буфер обміну</em> - <em>wxTheClipboard</em>.
+Ми
+передаватимемо у wxTheClipboard об'єкт типу wxTextDataObject, який
+отримуватиме текст з буфера обміну або міститиме текст для вміщення до
+буфера.</p>
+<p>Перш за все, нам потрібен елемент підменю та інструментальна
+кнопка для вибору команди очищення тексту в буфері обміну. Додамо
+елемент до меню Edit. Ви можете обрати власний малюнок для кнопки на
+панелі інструментів або використати цей <img src="Extended%20wxDev-C++%20Tutorial%20_%20wxDev-C++_files/star0000.bmp" alt="" />.</p>
+<p>Зміна меню Edit:<br />
+<br />
+1. Відкрийте редактор меню та виберіть меню Edit.<br />
+<br />
+2. Виберіть Create Submenu (Створити підменю).<br />
+<br />
+3. Виберіть <em>Seperator </em>у розкривному
+списку Type (Тип).<br />
+<br />
+<img src="Extended%20wxDev-C++%20Tutorial%20_%20wxDev-C++_files/Seperato.jpg" alt="" /><br />
+<br />
+4. Виберіть Apply.<br />
+<br />
+5. Виберіть Create Submenu.<br />
+<br />
+6. Заповніть поля наведеними даними:<br />
+<br />
+- Caption: <em>C&amp;lean Clipboard\tCtrl+T</em>.<br />
+<br />
+- ID Name: <em>ID_EDIT_CLEAN_CLIPBOARD</em>.<br />
+<br />
+- Hint: <em>Clean clipboard contents</em>.<br />
+<br />
+- Bitmaps: клацніть Browse та завантажте зображення зірки.<br />
+<br />
+- OnMenu handler: <em>OnCleanClipboard</em>.<br />
+<br />
+- OnUpdateUI handler: <em>OnUpdateUICleanClipboard</em><br />
+<br />
+7. Клацніть Apply, потім OK.</p>
+<p>Зверніть увагу, що ми додали малюнок до елемента підменю.</p>
+<p>Додайте кнопку на панель інструментів:<br />
+<br />
+1. Виберіть Toolbar у Control Filter.<br />
+<br />
+2. Виберіть Separator у списку елементів керування, потім клацніть
+панель інструментів.<br />
+<br />
+<img src="Extended%20wxDev-C++%20Tutorial%20_%20wxDev-C++_files/ToolbarS.jpg" alt="" /><br />
+<br />
+3. Виберіть ToolButton&nbsp;у списку елементів керування, потім
+клацніть панель інструментів.<br />
+<br />
+4. Завантажте зображення зірки для кнопки.<br />
+<br />
+5. Змініть такі властивості:<br />
+<br />
+- IDName: <em>ID_TB_CLEAN_CLIPBOARD</em><br />
+<br />
+- IDValue: таке ж знгачення, як для підменю Clean Clipboard.<br />
+<br />
+- Label: <em>Clean</em><br />
+<br />
+- ToolTip: <em>Clean clipboard</em><br />
+<br />
+Необхідно додати програмний код до файлу TidTextFrm.cpp.</p>
+<p><code>#include
+&lt;wx/clipbrd.h&gt;<br />
+<br />
+#include
+&lt;wx/dataobj.h&gt;<br />
+<br />
+#include
+&lt;wx/string.h&gt;</code></p>
+<p>Переконайтесь, що рядки додані за межами<em></em>
+блоку директив&nbsp;<code>include</code>
+згенерованих wx-Devcpp.</p>
+<p>Додайте такий рядок до OnUpdateUICleanClipboard:<br />
+<br />
+<code>event.Enable(wxTheClipboard-&gt;IsSupported(wxDF_TEXT));</code></p>
+<p>Додайте такі рядки до OnCleanClipboard:<br />
+<br />
+<code>if
+(wxTheClipboard-&gt;Open())<br />
+<br />
+{<br />
+<br />
+&nbsp; &nbsp; // Отримати
+текст з буфера обміну<br />
+<br />
+&nbsp; &nbsp; wxTextDataObject textData;<br />
+<br />
+&nbsp; &nbsp; wxTheClipboard-&gt;GetData(textData);<br />
+<br />
+&nbsp; &nbsp; wxTheClipboard-&gt;Close();<br />
+<br />
+&nbsp; &nbsp;<br />
+<br />
+&nbsp; &nbsp; // Очистити
+текст<br />
+<br />
+&nbsp; &nbsp; wxString text(textData.GetText());<br />
+<br />
+&nbsp; &nbsp; text.Replace("&gt;",
+"");<br />
+<br />
+&nbsp; &nbsp;<br />
+<br />
+&nbsp; &nbsp; // Показати
+очищений текст у текстовому полі та помістити його<br />
+<br />
+&nbsp; &nbsp; // в буфер
+обміну.<br />
+<br />
+&nbsp; &nbsp; m_pEditControl-&gt;SetValue(text);<br />
+<br />
+&nbsp; &nbsp; m_pEditControl-&gt;Copy();<br />
+<br />
+}</code></p>
+<p>Відкомпілюйте та запустіть програму. Помістіть довільний текст
+до буфера обміну та очистіть його.</p>
+<h2>Діалогове вікно</h2>
+<p>У цьому останньому уроці ми побудуємо просте діалогове вікно,
+яке дозволить користувачеві ввести символи для видалення з тексту, що в
+буфері обміну.</p>
+<p>Щоб створити нове діалогове вікно:<br />
+<br />
+1. Виберіть File | New | New wxDialog.<br />
+<br />
+2. У діалоговому вікні New wxWidgets Form виберіть Yes, щоб додати його
+до проекту.<br />
+<br />
+3. У діалоговому вікні Create New wxWidgets Dialog:<br />
+<br />
+- Class Name: OptionsDlg<br />
+<br />
+- File name: OptionsDlg<br />
+<br />
+- Title: Options Dialog<br />
+<br />
+- Default Style: Uncheck <em>Min Button</em><br />
+<br />
+4.Виберіть Create.&nbsp;</p>
+<p><strong>Зауваження:</strong> У вікні редагування
+wx-Devcpp форма містить кнопки системного меню, згортання, розгортання
+та закривання, незалежно від обраного стилю.<br />
+<br />
+- Змініть властивість IDName&nbsp;на ID_OPTIONS_DLG</p>
+<p>Додайте елементи керування до вікна Options Dialog:<br />
+<br />
+1. Виберіть Controls у Control Filter.<br />
+<br />
+2. Додайте елемент керування StaticText у лівому верхньому куті.<br />
+<br />
+3. Змініть&nbsp; властивість Label на <em>Remove characters:</em>.<br />
+<br />
+4. Нижче додайте елемент керування Edit.<br />
+<br />
+5. Змініть&nbsp;властивість Font на Arial 10 пунктів.<br />
+<br />
+6. Видаліть значення властивості Text.<br />
+<br />
+7. Додайте елемент керування Button під текстовим полем.<br />
+<br />
+8. Змініть властивість &amp;Default на True, властивість IDName на
+wxID_OK,&nbsp; властивість IDValue на 5100, властивість Label на OK<br />
+<br />
+<strong>Зауваження:</strong> wxID_OK - стандартний
+ідентифікатор, що надається wxWidgets. Його значення встановлене рівним
+5100.<br />
+<br />
+9. Додайте елемент Button поряд з кнопкою OK.<br />
+<br />
+10. Змініть властивість IDName на wxID_CANCEL, властивість IDValue на
+5101 та&nbsp;властивість Label на Cancel.</p>
+<p>Після цього форма Options Dialog виглядатиме приблизно так:<br />
+<br />
+<img src="Extended%20wxDev-C++%20Tutorial%20_%20wxDev-C++_files/OptionsD.jpg" alt="" /></p>
+<p>Необхідно додати пункт меню та код для відображення діалогу.</p>
+<p>Додання підтримки діалогу:<br />
+<br />
+1. Додайте підменю <em>Options</em> до меню Edit та
+створіть обробник події <em>OnEditOptions</em>.<br />
+<br />
+2. Введіть у функцію-обробник такий код:<br />
+<br />
+<code>OptionsDlg optionsdlg(this);<br />
+optionsdlg.WxEdit1-&gt;SetValue(m_RemoveChars);<br />
+if (optionsdlg.ShowModal() == wxID_OK)<br />
+&nbsp; &nbsp; m_RemoveChars =
+optionsdlg.WxEdit1-&gt;GetValue();</code><br />
+<br />
+3. Додайте до класу TidyTextFrm змінну-член <em>m_RemoveChars</em>
+типу <em>wxString</em>.<br />
+<br />
+4. Ініціалізуйте її значенням "&gt;".</p>
+<p>Нарешті, потрібно модифікувати обробник події
+OnCleanClipboard, щоб видалявся кожен з символів m_RemoveChars, а не
+цілий рядок. В OnCleanClipboard замініть рядок</p>
+<p><code>text.Replace("&gt;",
+"");</code></p>
+<p>таким кодом</p>
+<p><code>if (!m_RemoveChars.IsEmpty())<br />
+{<br />
+&nbsp; &nbsp; wxString str;<br />
+&nbsp; &nbsp; for
+(size_t index = 0;
+index &lt; m_RemoveChars.Len(); index++)<br />
+&nbsp; &nbsp; {<br />
+&nbsp; &nbsp; &nbsp; &nbsp; str = m_RemoveChars[index];<br />
+&nbsp; &nbsp; &nbsp; &nbsp; text.Replace(str.c_str(),
+"");<br />
+&nbsp; &nbsp; }<br />
+}</code></p>
+<p>Відкомпілюйте та запустіть програму.<br />
+<br />
+Сподіваюсь, цей приклад допоміг зробити перші кроки в опануванні
+wx-Devcpp та wxWidgets. </p>
+</body></html>
