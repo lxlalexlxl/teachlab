@@ -1,0 +1,391 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html><head>
+  
+  <meta content="text/html; charset=windows-1251" http-equiv="content-type">
+  <title>Проект "Розв'язування трикутників" (SharpDevelop)</title>
+
+  
+</head><body>
+<h2>
+Пилипчук О.П., вчитель інформатики Гаврилівської ЗОШ Теофіпольського
+району Хмельницької області
+</h2>
+
+<h1>
+Навчальний проект "Розв'язування трикутників" (Lazarus)</h1>
+
+Пропонований проект демонструє, що в сучасних середовищах програмування
+навіть початківець з
+мінімальними навичками може розробляти досить ефектні програми. Для
+реалізації проекту потрібно вміти:
+<br>
+
+<ul>
+
+  <li>встановлювати на форму і змінювати деякі властивості (розміри,
+розміщення, підпис <span style="font-style: italic;">Caption</span><em></em>)
+форми, кнопок, текстових полів і
+написів;</li>
+  <li>використовувати оператор присвоєння;</li>
+  <li>записувати математичні вирази.</li>
+</ul>
+
+Під час виконання проекту можна: <br>
+
+<ul>
+
+  <li>навчитись створювати проекти, що включають декілька вікон;</li>
+  <li>зрозуміти різницю між звичайним і модальним режимами відкривання
+вікна;</li>
+  <li>навчитись&nbsp; забезпечувати при виконанні програми відкривання
+вікон
+в різних режимах;</li>
+  <li>при виконанні додаткового завдання 5 можна ознайомитися з
+засобами обробки виняткових ситуацій.</li>
+</ul>
+
+<h2>
+Задача</h2>
+
+Розробити програму для розв'язування трикутників різних видів (тобто,
+для знаходження невідомих елементів трикутника за певним набором
+відомих елементів).<br>
+
+<h2>
+Опис роботи програми</h2>
+
+&nbsp;1. Головне вікно програми після запуску має такий вигляд: <br>
+
+<br>
+
+<div style="text-align: center;">&nbsp;
+<img src="triangles1.png" style="width: 296px; height: 268px;" alt=""><br>
+</div>
+
+<br>
+
+2. Після клацання кнопки з вибраним типом трикутника головне вікно стає
+недоступним, натомість відкривається інше вікно,
+наприклад, таке (для прямокутного трикутника): <br>
+
+<br>
+
+<div style="text-align: center;">
+&nbsp;<img src="triangles2.gif" style="width: 184px; height: 243px;" alt=""><br>
+</div>
+
+<br>
+
+При закриванні цього вікна знову стає доступним головне вікно. Такий
+режим відкривання діалогового вікна називається <span style="font-style: italic;">модальним</span>. <br>
+
+<br>
+
+3. Після клацання кнопки з переліком відомих елементів трикутника, в
+модальному режимі відкривається наступне вікно, в якому можна ввести
+дані і отримати результати обчислень. Наприклад, для відомих гіпотенузи
+і гострого кута вікно буде таким: <br>
+
+<br>
+
+<div style="text-align: center;">
+&nbsp;<img src="triangles3.gif" style="width: 300px; height: 275px;" alt=""><br>
+</div>
+
+<br>
+
+4. Після введення даних і клацання кнопки "=" з'являються написи з
+результатами: <br>
+
+<br>
+
+<div style="text-align: center;">
+&nbsp;<img src="triangles4.gif" style="width: 300px; height: 275px;" alt=""><br>
+</div>
+
+<br>
+
+5. При спробі змінити після обчислення дані в текстових полях,
+результати попереднього обчислення мають зникати.<br>
+
+<h2>
+Послідовність виконання</h2>
+
+1)&nbsp;&nbsp;&nbsp; Створити проект за шаблоном <em>Застосунок</em>.<br>
+
+2)&nbsp;&nbsp;&nbsp; На головній формі розмістити кнопки та написи так,
+як показано на малюнку вище. Налаштувати властивості форми (розміри,
+заголовок <em>Caption</em>). Для назви форми у програмі - властивість <em>Name</em> - встановіть значення <em>main</em>.<br>
+
+3)&nbsp;&nbsp;&nbsp; Зберегти проект у теку <em>Triangles</em>,
+надавши файлу проекту назву <em>triangles.lpr</em>.<br>
+
+4)&nbsp;&nbsp;&nbsp; Додати до проекту опис ще однієї форми. Для цього
+виберіть команду меню <em>Файл-&gt;Нова форма </em>(див.
+малюнок): <br>
+
+<br>
+
+<div style="text-align: center;"><img src="triangles5.png" style="width: 416px; height: 149px;" alt="">&nbsp; <br>
+</div>
+
+Після цього на екрані з'явиться нова форма. Властивості <em>Name</em> надайте значення <em>Fpramokut</em>. Виберіть команду меню <em>Файл-&gt;Зберегти</em>
+і, надавши файлу назву <em>pramokut.pas</em>, збережіть його в ту ж
+теку.<em></em><br>
+
+Нехай це буде форма для уточнення того, які елементи прямокутного
+трикутника відомі, як
+на малюнку вище. Розмістіть на ній кнопки <em>Два катети</em>, <em>Катет
+і
+гіпотенуза</em>, <em>Гіпотенуза і гострий кут</em> та напис "Які
+елементи відомі?". <br>
+
+<br>
+
+5)&nbsp;&nbsp;&nbsp; Додайте до проекту опис ще однієї форми (у файлі <em>gipotenuzaandkut<span style="font-style: italic;"></span></em><em>.pas</em>; значення властивосты <em>Name</em> - <em>Fgipotenuzaandkut</em>)
+і розмістіть на
+ній елементи для ведення діалогу: 2 текстові поля <em>Edit</em>,
+кнопку <em>Button</em> і 6 написів <em>Label</em> (див. малюнок):<br>
+
+<br>
+
+<div style="text-align: center;">&nbsp;
+<img src="triangles6.png" style="width: 336px; height: 278px;" alt=""><br>
+</div>
+
+<br>
+
+У нижній половині малюнка - три написи (елемент <em>Label</em>), в
+яких замість
+тексту (властивість <em>Caption</em>) вписані зірочки. <br>
+
+<br>
+
+6)&nbsp;&nbsp;&nbsp; А зараз налаштуємо роботу програми так, щоб вікна
+відкривались у потрібній послідовності. Перейдіть до вікна з макетом
+головної форми. Це можна зробити, <span style="color: rgb(226, 40, 7);">клацнувши вкладку з назвою файлу </span><span style="font-style: italic; color: rgb(226, 40, 7);">MainForm.cs</span><span style="color: rgb(226, 40, 7);">, а потім у
+нижній частині сторінки - вкладку </span><em style="color: rgb(226, 40, 7);">Design</em><span style="color: rgb(226, 40, 7);"> (</span><em style="color: rgb(226, 40, 7);">Дизайнер</em><span style="color: rgb(226, 40, 7);">).
+</span><br>
+
+<br>
+
+7)&nbsp;&nbsp;&nbsp; При клацанні на кнопці <em>Прямокутний</em> має
+відкриватись форма <em>pramokut</em>. Двічі клацніть згадану кнопку і
+ви
+побачите шаблон процедури-обробника події: заголовок та фігурні дужки,
+між
+якими блимає курсор. Додайте між ними два рядки за таким зразком: <br>
+
+<br>
+
+<code>&nbsp;&nbsp; <span style="color: rgb(255, 0, 0);">void</span>&nbsp;<span style="color: rgb(25, 25, 112); font-weight: bold;">Button1Click</span>(<span style="color: rgb(255, 0, 0);">object</span>&nbsp;sender,&nbsp;EventArgs
+e)<br>
+&nbsp;&nbsp; {<br>
+&nbsp;&nbsp;&nbsp;&nbsp; pramokut
+F =&nbsp;<span style="color: rgb(0, 139, 139); font-weight: bold;">new</span>&nbsp;<span style="color: rgb(25, 25, 112); font-weight: bold;">pramokut</span>();<br>
+&nbsp;&nbsp;&nbsp;&nbsp; F.<span style="color: rgb(25, 25, 112); font-weight: bold;">ShowDialog</span>();<br>
+&nbsp;&nbsp; }<br>
+</code>Таким чином, кнопка спричинятиме:<br>
+
+<ul>
+
+  <li>створення нового об'єкта <em>F</em> класу <em>pramokut</em>;</li>
+  <li>виклик для цього об'єкта методу <em>ShowDialog</em>. Форма
+при цьому буде показана у модальному режимі, тобто до її закриття
+попередня форма буде недоступною. Якщо ж замість цього вибрати метод <em>Show</em>,
+то друга форма
+відкриється у звичайному режимі.<br>
+  </li>
+</ul>
+
+8)&nbsp; Зрозуміло, що кнопка <em>Гіпотенуза і гострий кут</em>
+відкриє в модальному режимі третю форму, якщо її обробник зробити
+таким: <br>
+
+<br>
+
+<code>&nbsp;&nbsp; <span style="color: rgb(255, 0, 0);">void</span>&nbsp;<span style="color: rgb(25, 25, 112); font-weight: bold;">Button1Click</span>(<span style="color: rgb(255, 0, 0);">object</span>&nbsp;sender,&nbsp;EventArgs
+e)<br>
+&nbsp;&nbsp; {<br>
+&nbsp;&nbsp;&nbsp;&nbsp; gipotenuzaandkut
+F=<span style="color: rgb(0, 139, 139); font-weight: bold;">new</span>&nbsp;<span style="color: rgb(25, 25, 112); font-weight: bold;">gipotenuzaandkut</span>();<br>
+&nbsp;&nbsp;&nbsp;&nbsp; F.<span style="color: rgb(25, 25, 112); font-weight: bold;">ShowDialog</span>();<br>
+&nbsp;&nbsp; }</code><br>
+
+Після цього варто запустити програму і перевірити чи діють кнопки, для
+яких щойно
+були написані обробники.<br>
+
+<br>
+
+9)&nbsp;&nbsp;&nbsp; Залишилось забезпечити функціонування елементів
+третьої форми, які мають забезпечувати діалог з користувачем і
+обчислення. Двічі клацніть на кнопці "=" і допишіть у програмний код
+такі рядки (крім заголовка та фігурних дужок, які з'являться самі :): <code>
+<br>
+&nbsp;&nbsp; <span style="color: rgb(255, 0, 0);">void</span>&nbsp;<span style="color: rgb(25, 25, 112); font-weight: bold;">Button1Click</span>(<span style="color: rgb(255, 0, 0);">object</span>&nbsp;sender,&nbsp;EventArgs
+e)<br>
+&nbsp;&nbsp; {<br>
+&nbsp;&nbsp;&nbsp;&nbsp; <span style="color: rgb(255, 0, 0); font-weight: bold;">double</span>&nbsp;G
+=&nbsp;<span style="color: rgb(255, 0, 0); font-weight: bold;">double</span>.<span style="color: rgb(25, 25, 112); font-weight: bold;">Parse</span>(textBox1.Text);<br>
+&nbsp;&nbsp;&nbsp;&nbsp; <span style="color: rgb(255, 0, 0); font-weight: bold;">double</span>&nbsp;a
+=&nbsp;<span style="color: rgb(255, 0, 0); font-weight: bold;">double</span>.<span style="color: rgb(25, 25, 112); font-weight: bold;">Parse</span>(textBox2.Text);<br>
+&nbsp;&nbsp;&nbsp;&nbsp; <span style="color: rgb(255, 0, 0); font-weight: bold;">double</span>&nbsp;k1
+= Math.<span style="color: rgb(25, 25, 112); font-weight: bold;">Round</span>(G&nbsp;*&nbsp;Math.<span style="color: rgb(25, 25, 112); font-weight: bold;">Sin</span>(a&nbsp;*&nbsp;Math.PI&nbsp;/&nbsp;<span style="color: rgb(0, 0, 139);">180</span>),&nbsp;<span style="color: rgb(0, 0, 139);">2</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp; <span style="color: rgb(255, 0, 0); font-weight: bold;">double</span>&nbsp;k2
+= Math.<span style="color: rgb(25, 25, 112); font-weight: bold;">Round</span>(G&nbsp;*&nbsp;Math.<span style="color: rgb(25, 25, 112); font-weight: bold;">Cos</span>(a&nbsp;*&nbsp;Math.PI&nbsp;/&nbsp;<span style="color: rgb(0, 0, 139);">180</span>),&nbsp;<span style="color: rgb(0, 0, 139);">2</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp; label4.Text
+=&nbsp;<span style="color: rgb(255, 0, 0);">string</span>.<span style="color: rgb(25, 25, 112); font-weight: bold;">Concat</span>(<span style="color: rgb(0, 0, 255);">"Довжини катетів: "</span>,&nbsp;k1.<span style="color: rgb(25, 25, 112); font-weight: bold;">ToString</span>(),&nbsp;<span style="color: rgb(0, 0, 255);">" та "</span>,&nbsp;k2.<span style="color: rgb(25, 25, 112); font-weight: bold;">ToString</span>());<br>
+&nbsp;&nbsp;&nbsp;&nbsp; label5.Text
+=&nbsp;<span style="color: rgb(0, 0, 255);">"Периметр: "</span>&nbsp;+&nbsp;(G&nbsp;+&nbsp;k1&nbsp;+&nbsp;k2).<span style="color: rgb(25, 25, 112); font-weight: bold;">ToString</span>();<br>
+&nbsp;&nbsp;&nbsp;&nbsp; label6.Text
+=&nbsp;<span style="color: rgb(0, 0, 255);">"Площа: "</span>&nbsp;+&nbsp;(k1&nbsp;*&nbsp;k2&nbsp;/&nbsp;<span style="color: rgb(0, 0, 139);">2</span>).<span style="color: rgb(25, 25, 112); font-weight: bold;">ToString</span>();<br>
+&nbsp;&nbsp; }</code><br>
+
+<br>
+
+Розглянемо їх детальніше. <br>
+
+<br>
+
+<code>
+</code><code>&nbsp;&nbsp; <span style="color: rgb(255, 0, 0); font-weight: bold;">double</span>&nbsp;G
+=&nbsp;<span style="color: rgb(255, 0, 0); font-weight: bold;">double</span>.<span style="color: rgb(25, 25, 112); font-weight: bold;">Parse</span>(textBox1.Text);<br>
+</code><br>
+
+- змінна G (гіпотенуза) отримує своє значення з текстового поля <em>textBox1</em>.
+При цьому метод <span style="font-style: italic;">double.Parse</span><em></em>
+перетворює текстове значення
+властивості <em>Text</em> у
+число. Подібним чином отримує значення змінна <em>a</em> (кут альфа). <br>
+
+<br>
+
+<code>
+&nbsp;&nbsp; <span style="color: rgb(255, 0, 0); font-weight: bold;">double</span>&nbsp;k1
+= Math.<span style="color: rgb(25, 25, 112); font-weight: bold;">Round</span>(G&nbsp;*&nbsp;Math.<span style="color: rgb(25, 25, 112); font-weight: bold;">Sin</span>(a&nbsp;*&nbsp;Math.PI&nbsp;/&nbsp;<span style="color: rgb(0, 0, 139);">180</span>),&nbsp;<span style="color: rgb(0, 0, 139);">2</span>);<br>
+</code><br>
+
+- змінна <em>k1</em> (катет 1) набуває значення, отриманого при
+обчисленні
+виразу. Функція <em>Round</em> округлює це значення до 2-ї цифри після
+коми. А
+якраз на місці аргументу функції <em>Sin</em> записаний вираз для
+переведення
+кута в радіанну міру. Подібним чином отримує значення й змінна <em>k2</em>
+(другий
+катет). <br>
+
+<br>
+
+<code>
+&nbsp;&nbsp; label4.Text
+=&nbsp;<span style="color: rgb(255, 0, 0);"></span><span style="color: rgb(0, 0, 255);">"Довжини катетів: " </span>+ k1.<span style="color: rgb(25, 25, 112); font-weight: bold;">ToString</span>()
++ <span style="color: rgb(0, 0, 255);">" та "</span> + k2.<span style="color: rgb(25, 25, 112); font-weight: bold;">ToString</span>());<br>
+&nbsp;&nbsp; label5.Text
+=&nbsp;<span style="color: rgb(0, 0, 255);">"Периметр: "</span>&nbsp;+&nbsp;(G&nbsp;+&nbsp;k1&nbsp;+&nbsp;k2).<span style="color: rgb(25, 25, 112); font-weight: bold;">ToString</span>();<br>
+</code><br>
+
+- нарешті - виведення результатів. Значення змінних ( k1,k2) і навіть
+виразів (G + k1 + k2) метод <em>ToString</em> перетворює на текстові
+рядки, які,
+після з'єднання з пояснювальним текстом (знак "+"), виводяться на
+відповідні елементи <em>Label</em> (властивість <em>Text</em>).<br>
+
+<br>
+
+10)&nbsp;&nbsp;&nbsp; За умовою, результати обчислень мають зникати,
+якщо користувач змінить текст у будь-якому з текстових полів. Двічі
+клацнувши одне з
+текстових полів, допишіть обробник події, щоб він став таким: <br>
+
+<br>
+
+<code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span style="color: rgb(255, 0, 0);">void</span>&nbsp;<span style="color: rgb(25, 25, 112); font-weight: bold;">TextBox1TextChanged</span>(<span style="color: rgb(255, 0, 0);">object</span>&nbsp;sender,&nbsp;EventArgs
+e)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;label6.Text=label5.Text=label4.Text=<span style="color: rgb(0, 0, 255);">"*"</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+</code>Оскільки це - обробник події <em>ТекстЗмінено</em> (<em>TextChanged</em>),
+то він
+якраз і буде
+викликаний тоді, коли зміниться текст. А в ньому написано, що кожен з
+написів, на яких виведені результати, змінить значення властивості <span style="font-style: italic;">Text</span><em></em> на зірочку. <br>
+
+<br>
+
+11) Звичайно, цей самий обробник
+слід зв'язати і з другим текстовим полем. Для цього виділіть друге
+текстове поле і виконайте такі кроки (див. малюнок):<br>
+
+<ol>
+
+  <li>перейдіть до переліку пов'язаних з цим текстовим полем подій;</li>
+  <li>відшукайте у лівому стовпці подію <em>TextChanged</em>;</li>
+  <li>розкрийте список доступних обробників подій;</li>
+  <li>виберіть обробник <em>TextBox1TextChanged</em><br>
+  </li>
+</ol>
+
+<div style="text-align: center;"><img src="triangles11.gif" style="width: 252px; height: 346px;" alt=""><br>
+</div>
+
+<br>
+
+12) Нарешті - запуск діючої програми! Звичайно, якщо
+в текст не "вскочила" помилка. Оскільки форми створені не для всіх
+видів обчислень, то й функціональність проекту "трохи" обмежена. На
+головній формі діє кнопка <em>Прямокутний</em>, на другій формі -
+кнопка <em>Гіпотенуза і гострий кут</em>, а відкрите нею діалогове
+вікно виконує свої
+функції. Доки користувач з ним працює, інші вікна недоступні.<br>
+
+<h2>
+Завдання</h2>
+
+<ol>
+
+  <li>Забезпечте окуглення до 2-х цифр після коми значень периметру та
+площі у вікні <em>За
+гіпотенузою й гострим кутом</em>.</li>
+  <li>Створені вікна мають недолік: їх розміри можна змінити за
+допомогою миші, що для даного проекту небажано. Виправте це, задавши
+для властивості кожної з форм <em>FormBorderStyle</em> значення <em>FixedDialog</em>.<br>
+  </li>
+  <li>Доповніть проект діалоговими вікнами, що відкриваються кнопками <em>Два
+катети</em> і <em>Катет і гіпотенуза</em>.</li>
+  <li>Налаштуйте функціонування кнопок <em>Рівнобедрений</em>,&nbsp; <em>Рівносторонній</em>
+та&nbsp; <em>Довільний</em> головної форми.</li>
+  <li>Вікно <em>За
+гіпотенузою й гострим кутом</em> має серйозний недолік: при введенні у
+текстові поля нечислових даних після натискання кнопки "=" програма
+аварійно припиняє роботу. Один зі способів уникнути цього -
+використання <em>обробки виняткових ситуацій</em>. Програмний код, в
+якому може
+виникнути помилка, вміщують у конструкцію&nbsp; <br>
+    <code> <span style="font-weight: bold;">try</span> { ...
+небезпечний код ...<br>
+} <br>
+    <span style="font-weight: bold;">catch</span> {... програмний код
+обробки помилки ...<br>
+} <br>
+    <span style="font-weight: bold;">finally</span> {... програмний
+код, що виконується після обробки помилки ...<br>
+}</code><br>
+У нашому випадку достатньо команди обробника (див. пункт 8) помістити у
+секцію <em>try</em> і додати порожню секцію <em>catch</em>. Зробіть
+це і перевірте, як
+поводиться програма при уведенні помилкових даних.<br>
+  </li>
+  <li>Доповніть діалогові вікна малюнками, що відповідають призначенню
+вікна. Наприклад, для вікна <em>За
+гіпотенузою й гострим кутом</em> малюнок може бути таким:<br>
+    <div style="text-align: center;"><img src="triangles10.gif" style=""></div>
+  </li>
+</ol>
+
+<br>
+
+<br>
+
+</body></html>
