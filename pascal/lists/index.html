@@ -1,16 +1,16 @@
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
 <html lang="uk"><head>
-<meta content="text/html;charset=windows-1251" http-equiv="Content-Type"><title>Динамічний однонаправлений список</title>
+<title>Р”РёРЅР°РјС–С‡РЅРёР№ РѕРґРЅРѕРЅР°РїСЂР°РІР»РµРЅРёР№ СЃРїРёСЃРѕРє</title>
 
-<meta content="Пилипчук О.П" name="author">
+<meta content="РџРёР»РёРїС‡СѓРє Рћ.Рџ" name="author">
 </head><body>
-<h3> Пилипчук О.П., вчитель інформатики Гаврилівської ЗОШ
-Теофіпольського району Хмельницької області</h3>
-<h1>Динамічний однонаправлений список</h1>
-<h2>Об'єктно-орієнтоване програмування у Free Pascal, Turbo Pascal 7</h2><code>
-<font color="#008000"><br>Утворити однонаправлений список, елементами
-якого є записи, що містять інформацію про учнів: ім'я, прізвище, клас.
-Відсортувати його в алфавітному порядку </font></code><code><font color="#008000">за першою літерою імені.</font></code><br><code><font color="#008000"><br><br></font>
+<h3> РџРёР»РёРїС‡СѓРє Рћ.Рџ., РІС‡РёС‚РµР»СЊ С–РЅС„РѕСЂРјР°С‚РёРєРё Р“Р°РІСЂРёР»С–РІСЃСЊРєРѕС— Р—РћРЁ
+РўРµРѕС„С–РїРѕР»СЊСЃСЊРєРѕРіРѕ СЂР°Р№РѕРЅСѓ РҐРјРµР»СЊРЅРёС†СЊРєРѕС— РѕР±Р»Р°СЃС‚С–</h3>
+<h1>Р”РёРЅР°РјС–С‡РЅРёР№ РѕРґРЅРѕРЅР°РїСЂР°РІР»РµРЅРёР№ СЃРїРёСЃРѕРє</h1>
+<h2>РћР±'С”РєС‚РЅРѕ-РѕСЂС–С”РЅС‚РѕРІР°РЅРµ РїСЂРѕРіСЂР°РјСѓРІР°РЅРЅСЏ Сѓ Free Pascal, Turbo Pascal 7</h2><code>
+<font color="#008000"><br>РЈС‚РІРѕСЂРёС‚Рё РѕРґРЅРѕРЅР°РїСЂР°РІР»РµРЅРёР№ СЃРїРёСЃРѕРє, РµР»РµРјРµРЅС‚Р°РјРё
+СЏРєРѕРіРѕ С” Р·Р°РїРёСЃРё, С‰Рѕ РјС–СЃС‚СЏС‚СЊ С–РЅС„РѕСЂРјР°С†С–СЋ РїСЂРѕ СѓС‡РЅС–РІ: С–Рј'СЏ, РїСЂС–Р·РІРёС‰Рµ, РєР»Р°СЃ.
+Р’С–РґСЃРѕСЂС‚СѓРІР°С‚Рё Р№РѕРіРѕ РІ Р°Р»С„Р°РІС–С‚РЅРѕРјСѓ РїРѕСЂСЏРґРєСѓ </font></code><code><font color="#008000">Р·Р° РїРµСЂС€РѕСЋ Р»С–С‚РµСЂРѕСЋ С–РјРµРЅС–.</font></code><br><code><font color="#008000"><br><br></font>
 <font color="#0000c0"><b>program</b></font>&nbsp;n1;<br>
 <br>
 <font color="#0000c0"><b>type</b></font>&nbsp;PElement&nbsp;=&nbsp;^TElement;<br>
@@ -61,7 +61,7 @@
 <br></code><code><font color="#0000c0"><b>var</b></font>&nbsp;H:^TList;<br>
 <br></code><code>
 &nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>procedure</b></font>&nbsp;TList.Sort;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>const</b></font>&nbsp;Alf=<font color="#c000c0">'АБВГҐДЕЄЖЗИІЇЙКЛМНОПРНСТУФХЦЧШЩЬЮЯ'</font>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>const</b></font>&nbsp;Alf=<font color="#c000c0">'РђР‘Р’Р“ТђР”Р•Р„Р–Р—РР†Р‡Р™РљР›РњРќРћРџР РќРЎРўРЈР¤РҐР¦Р§РЁР©Р¬Р®РЇ'</font>;<br>
 &nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>var</b></font>&nbsp;F1,&nbsp;F2,&nbsp;FP&nbsp;:PElement;<br>
 &nbsp;&nbsp;&nbsp;&nbsp;<font color="#0000c0"><b>begin</b></font><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;F1:=Head;<br>
@@ -111,16 +111,16 @@
 <font color="#0000c0"><b>begin</b></font><br>
 &nbsp;&nbsp;new(H);<br>
 &nbsp;&nbsp;H^.Init;<br>
-&nbsp;&nbsp;H^.Add(<font color="#c000c0">'‚&nbsp;&#225;&#168;«&#283;'</font>,<font color="#c000c0">'&#65533;&#260;&#341;&#260;&#321;&#260;«&nbsp;'</font>,4,<font color="#c000c0">'&#65533;-42'</font>);<br>
-&nbsp;&nbsp;H^.Add(<font color="#c000c0">'&#377;&#260;&#226;&#341;®'</font>,<font color="#c000c0">'€­&#226;®­&#238;&#350;'</font>,5,<font color="#c000c0">'€-53'</font>);<br>
-&nbsp;&nbsp;H^.Add(<font color="#c000c0">'€­¤&#341;?©'</font>,<font color="#c000c0">'&#352;&#168;&#225;«&#238;&#350;'</font>,1,<font color="#c000c0">'‘-12'</font>);<br>
-&nbsp;&nbsp;H^.Add(<font color="#c000c0">'‚&nbsp;&#225;&#271;'</font>,<font color="#c000c0">'&#65533;&#260;&#341;&#260;&#321;&#260;«&nbsp;'</font>,4,<font color="#c000c0">'&#65533;-42'</font>);<br>
-&nbsp;&nbsp;H^.Add(<font color="#c000c0">'&#381;«&#260;&#350;&#225;&nbsp;­¤&#341;'</font>,<font color="#c000c0">'€­&#226;®­&#238;&#350;'</font>,5,<font color="#c000c0">'€-53'</font>);<br>
-&nbsp;&nbsp;H^.Add(<font color="#c000c0">'€­&#226;®­'</font>,<font color="#c000c0">'&#352;&#168;&#225;«&#238;&#350;'</font>,1,<font color="#c000c0">'‘-12'</font>);<br>
+&nbsp;&nbsp;H^.Add(<font color="#c000c0">'вЂљ&nbsp;&#225;&#168;В«&#283;'</font>,<font color="#c000c0">'&#65533;&#260;&#341;&#260;&#321;&#260;В«&nbsp;'</font>,4,<font color="#c000c0">'&#65533;-42'</font>);<br>
+&nbsp;&nbsp;H^.Add(<font color="#c000c0">'&#377;&#260;&#226;&#341;В®'</font>,<font color="#c000c0">'в‚¬В­&#226;В®В­&#238;&#350;'</font>,5,<font color="#c000c0">'в‚¬-53'</font>);<br>
+&nbsp;&nbsp;H^.Add(<font color="#c000c0">'в‚¬В­В¤&#341;?В©'</font>,<font color="#c000c0">'&#352;&#168;&#225;В«&#238;&#350;'</font>,1,<font color="#c000c0">'вЂ-12'</font>);<br>
+&nbsp;&nbsp;H^.Add(<font color="#c000c0">'вЂљ&nbsp;&#225;&#271;'</font>,<font color="#c000c0">'&#65533;&#260;&#341;&#260;&#321;&#260;В«&nbsp;'</font>,4,<font color="#c000c0">'&#65533;-42'</font>);<br>
+&nbsp;&nbsp;H^.Add(<font color="#c000c0">'&#381;В«&#260;&#350;&#225;&nbsp;В­В¤&#341;'</font>,<font color="#c000c0">'в‚¬В­&#226;В®В­&#238;&#350;'</font>,5,<font color="#c000c0">'в‚¬-53'</font>);<br>
+&nbsp;&nbsp;H^.Add(<font color="#c000c0">'в‚¬В­&#226;В®В­'</font>,<font color="#c000c0">'&#352;&#168;&#225;В«&#238;&#350;'</font>,1,<font color="#c000c0">'вЂ-12'</font>);<br>
 <br>
-&nbsp;&nbsp;<font color="#a00000">writeln</font>&nbsp;(<font color="#c000c0">'„®&nbsp;&#225;®&#341;&#226;&#259;&#728;&nbsp;­­&#271;:'</font>);H^.Print;<font color="#a00000">writeln</font>;<br>
+&nbsp;&nbsp;<font color="#a00000">writeln</font>&nbsp;(<font color="#c000c0">'вЂћВ®&nbsp;&#225;В®&#341;&#226;&#259;&#728;&nbsp;В­В­&#271;:'</font>);H^.Print;<font color="#a00000">writeln</font>;<br>
 &nbsp;&nbsp;H^.Sort;&nbsp;<font color="#a00000">writeln</font>;<br>
-&nbsp;&nbsp;<font color="#a00000">writeln</font>&nbsp;(<font color="#c000c0">'&#377;?&#225;«&#271;&nbsp;&#225;®&#341;&#226;&#259;&#728;&nbsp;­­&#271;:'</font>);&nbsp;&nbsp;H^.Print;<br>
+&nbsp;&nbsp;<font color="#a00000">writeln</font>&nbsp;(<font color="#c000c0">'&#377;?&#225;В«&#271;&nbsp;&#225;В®&#341;&#226;&#259;&#728;&nbsp;В­В­&#271;:'</font>);&nbsp;&nbsp;H^.Print;<br>
 <br>
 <font color="#008000">{&nbsp;&nbsp;Dispose(H,Kill)}</font><br>
 <br>
