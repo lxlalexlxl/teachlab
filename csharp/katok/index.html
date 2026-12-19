@@ -1,0 +1,231 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html><head>
+<meta content="text/html; charset=windows-1251" http-equiv="content-type"><title>Проект "Каток"</title></head>
+<body>
+<h3>Пилипчук О.П., вчитель інформатики Гаврилівської ЗОШ
+Теофіпольського
+району Хмельницької області</h3>
+<h1>Проект "Каток" (С#)</h1>
+<em><span style="font-weight: normal;">Ідея цього проекту запозичена з відомої заставки ОС Windows "Геометричний вальс"</span></em><strong><br><br>Завдання</strong>. Розробити програму, після
+запуску якої на формі
+з’являється анімоване зображення замкнутої ламаної: вершини рухаються під
+кутом в різних напрямках і відбиваються від меж форми.<br>
+<h3>Базовий матеріал</h3>
+<ol>
+<li>Створення нового компоненту - нащадка
+<em>UserControl</em>.</li>
+<li>Генерування випадкових чисел.</li>
+<li>Використання таймера.</li>
+<li>Метод <em>DrawPolygon</em>.</li>
+</ol>
+<h3>Детальний опис функціонування проекту</h3>
+<ol>
+<li>Зовнішній вигляд вікна програми під
+час виконання показаний на малюнку:</li>
+</ol>
+<div style="text-align: center;"><img style="width: 300px; height: 300px;" alt="Вікно програми &quot;Каток&quot;" src="katok1.gif">
+</div><br>
+<ol>
+<li>Кількість вершин обирається випадково
+при запуску програми в межах від 3 до 7.</li>
+<li>При зміні розмірів вікна програми
+положення вершин ламаної повинне коректно змінюватись.</li>
+</ol>
+<h3>
+План розробки</h3>
+<ol>
+<li>Створити клас <em>Katok</em>, нащадок
+<em>UserControl</em>.</li>
+<li>З його використанням побудувати
+програму.</li>
+</ol>
+<h3>Приклад програмного коду</h3>
+1.&nbsp;&nbsp;&nbsp; Основна програма<br>
+<br>
+<code>/*<br>
+&nbsp;* Created by SharpDevelop.<br>
+&nbsp;* Date: 27.11.2007<br>
+&nbsp;*/<br>
+<br>
+using System;<br>
+using System.Collections.Generic;<br>
+using System.Drawing;<br>
+using System.Windows.Forms;<br>
+<br>
+namespace Geometry<br>
+{<br>
+&nbsp;&nbsp;&nbsp; public partial class MainForm : Form<br>
+&nbsp;&nbsp;&nbsp; {<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; Katok K; // опис класу </code><code>Katok</code><code> див. далі</code><br><code>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; public
+MainForm()<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; {<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; InitializeComponent();<br><br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; Random R=new Random();<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; K=new Katok(R.Next(3,8)); // створюємо примірник класу&nbsp;</code><code>Katok</code><br><code>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; K.Parent=this;<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; K.Size=ClientSize;<br><br>//Якорі (Anchor) забезпечать коректне масштабування при зміні розміру вікна<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; K.Anchor = (AnchorStyles.Bottom |<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+AnchorStyles.Left | <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+AnchorStyles.Right |<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+AnchorStyles.Top);<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; <br>
+&nbsp;&nbsp;&nbsp; }<br>
+}</code>
+<br>
+<br>
+2.&nbsp;&nbsp;&nbsp; Модуль з класом <em>Katok</em><br>
+<br>
+<code>/*<br>
+&nbsp;* Created by SharpDevelop.<br>
+&nbsp;* Date: 28.11.2007<br>
+&nbsp;*/<br>
+<br>
+using System;<br>
+using System.ComponentModel;<br>
+using System.Drawing;<br>
+using System.Windows.Forms;<br>
+<br>
+namespace Geometry<br>
+{<br>
+&nbsp;&nbsp;&nbsp; public partial class Katok : UserControl<br>
+&nbsp;&nbsp;&nbsp; {<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; public
+Point[] P;<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; int[] dx;<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; int[] dy;<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; Random R
+= new Random();<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; int n;<br>
+//Для створення примірника класу в конструктор передається кількість вершин N:<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; public
+Katok(int N)<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; {<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; InitializeComponent();<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; n=N;<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; P = new Point[N];<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; dx = new int[N];<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; dy = new int[N];<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; // Генеруємо ламану<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; for (int i=0; i&lt;N; i++)<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; {<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+P[i].X=R.Next(Width);<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+P[i].Y=R.Next(Height);<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; do
+{dx[i]=R.Next(6)-3;} while (dx[i]==0);<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; do
+{dy[i]=R.Next(6)-3;} while (dy[i]==0);<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; timer1.Start();<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; void
+Timer1Tick(object sender, EventArgs e)<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; {<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; //Обчислюємо нові координати і, за
+потреби,<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; //змінюємо напрями<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; for (int i=0; i&lt;n; i++)<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; {<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+P[i].X+=dx[i];<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+P[i].Y+=dy[i];<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; if
+((P[i].X&lt;3)||(P[i].X&gt;Width-3)) <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; dx[i]=-dx[i];<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; if
+((P[i].Y&lt;3)||(P[i].Y&gt;Height-3)) <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; dy[i]=-dy[i];<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; if
+(P[i].X&gt;Width-3) P[i].X=Width-3;<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; if
+(P[i].Y&gt;Height-3) P[i].Y=Height-3;<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; Invalidate();<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; void
+KatokPaint(object sender, PaintEventArgs e)<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; {<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; e.Graphics.DrawPolygon(Pens.DeepPink, P);<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp; }<br>
+}</code>
+<br>
+<h3>Завдання для вдосконалення проекту</h3>
+<ol>
+<li>Доповнити компонент <em>Katok</em>
+встановленням випадкових кольорів фону та ліній, причому кольори мають
+відрізнятися так, щоб лінії було добре видно.</li>
+<li>Забезпечити відображення одночасно
+п’ятьох послідовних фаз руху. При цьому малюється 1-ше, 2-е, 3-є, 4-е,
+5-те положення многокутника. Потім стирається 1-е і домальовується
+6-те, стирається 2-е і домальовується 7-е і т.п.</li>
+</ol>
+<h3>Завдання для самостійної розробки</h3>
+<ol>
+<li>Створити проект, у якому було б
+одночасно декілька рухомих многокутників:</li>
+</ol>
+<div style="margin-left: 40px;">a.&nbsp;&nbsp;&nbsp;
+в різних частинах екрану (декілька
+компонентів <em>Katok</em>);<br>
+b.&nbsp;&nbsp;&nbsp; в одному прямокутнику (змінений
+компонент <em>Katok</em>).<br>
+</div>
+<br>
+</body></html>
