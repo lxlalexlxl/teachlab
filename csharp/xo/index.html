@@ -1,91 +1,87 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
 <html lang="uk"><head>
-  
-  <meta content="text/html; charset=windows-1251" http-equiv="content-type">
-  <title>Проект "Хрестики-нулики" (С#)</title>
-
-  
+  <title>РџСЂРѕРµРєС‚ "РҐСЂРµСЃС‚РёРєРё-РЅСѓР»РёРєРё" (РЎ#)</title>
 </head><body>
-<h3>Пилипчук О.П., вчитель інформатики Гаврилівської ЗОШ
-Теофіпольського
-району Хмельницької області</h3>
+<h3>РџРёР»РёРїС‡СѓРє Рћ.Рџ., РІС‡РёС‚РµР»СЊ С–РЅС„РѕСЂРјР°С‚РёРєРё Р“Р°РІСЂРёР»С–РІСЃСЊРєРѕС— Р—РћРЁ
+РўРµРѕС„С–РїРѕР»СЊСЃСЊРєРѕРіРѕ
+СЂР°Р№РѕРЅСѓ РҐРјРµР»СЊРЅРёС†СЊРєРѕС— РѕР±Р»Р°СЃС‚С–</h3>
 
-<h1>Проект "Хрестики-нулики" (С#)</h1>
+<h1>РџСЂРѕРµРєС‚ "РҐСЂРµСЃС‚РёРєРё-РЅСѓР»РёРєРё" (РЎ#)</h1>
 
-<em><span style="font-weight: normal;"></span></em><strong>Завдання</strong>.
-Розробити програму для гри з комп’ютером у хрестики-нулики.<br>
+<em><span style="font-weight: normal;"></span></em><strong>Р—Р°РІРґР°РЅРЅСЏ</strong>.
+Р РѕР·СЂРѕР±РёС‚Рё РїСЂРѕРіСЂР°РјСѓ РґР»СЏ РіСЂРё Р· РєРѕРјРївЂ™СЋС‚РµСЂРѕРј Сѓ С…СЂРµСЃС‚РёРєРё-РЅСѓР»РёРєРё.<br>
 
-<h3>Детальний опис функціонування проекту</h3>
+<h3>Р”РµС‚Р°Р»СЊРЅРёР№ РѕРїРёСЃ С„СѓРЅРєС†С–РѕРЅСѓРІР°РЅРЅСЏ РїСЂРѕРµРєС‚Сѓ</h3>
 
 <ol>
 
-  <li>Зовнішній вигляд вікна програми показаний на малюнках: <br>
+  <li>Р—РѕРІРЅС–С€РЅС–Р№ РІРёРіР»СЏРґ РІС–РєРЅР° РїСЂРѕРіСЂР°РјРё РїРѕРєР°Р·Р°РЅРёР№ РЅР° РјР°Р»СЋРЅРєР°С…: <br>
     <table style="text-align: left; width: 100%; margin-left: auto; margin-right: auto;" border="0" cellpadding="2" cellspacing="2">
       <tbody>
         <tr>
           <td style="vertical-align: top; text-align: center;"><img style="width: 294px; height: 385px;" alt="" src="1.gif"><br>
-          <em>На початку гри</em></td>
+          <em>РќР° РїРѕС‡Р°С‚РєСѓ РіСЂРё</em></td>
           <td style="vertical-align: top; text-align: center;"><img style="width: 294px; height: 385px;" alt="" src="2.gif"><br>
-          <em>У процесі гри</em></td>
+          <em>РЈ РїСЂРѕС†РµСЃС– РіСЂРё</em></td>
         </tr>
       </tbody>
     </table>
   </li>
-  <li>Після запуску людина розпочинає гру клацанням
-однієї з ігрових кнопок.<br>
+  <li>РџС–СЃР»СЏ Р·Р°РїСѓСЃРєСѓ Р»СЋРґРёРЅР° СЂРѕР·РїРѕС‡РёРЅР°С” РіСЂСѓ РєР»Р°С†Р°РЅРЅСЏРј
+РѕРґРЅС–С”С— Р· С–РіСЂРѕРІРёС… РєРЅРѕРїРѕРє.<br>
   </li>
-  <li>Людина грає хрестиками, а комп’ютер – нуликами.<br>
+  <li>Р›СЋРґРёРЅР° РіСЂР°С” С…СЂРµСЃС‚РёРєР°РјРё, Р° РєРѕРјРївЂ™СЋС‚РµСЂ вЂ“ РЅСѓР»РёРєР°РјРё.<br>
   </li>
-  <li>Комп’ютер коректно відповідає на ходи людини.<br>
+  <li>РљРѕРјРївЂ™СЋС‚РµСЂ РєРѕСЂРµРєС‚РЅРѕ РІС–РґРїРѕРІС–РґР°С” РЅР° С…РѕРґРё Р»СЋРґРёРЅРё.<br>
   </li>
-  <li>На клацання кнопки з позначкою комп’ютер не реагує.<br>
+  <li>РќР° РєР»Р°С†Р°РЅРЅСЏ РєРЅРѕРїРєРё Р· РїРѕР·РЅР°С‡РєРѕСЋ РєРѕРјРївЂ™СЋС‚РµСЂ РЅРµ СЂРµР°РіСѓС”.<br>
   </li>
-  <li>У випадку виграшу одного з партнерів:</li>
+  <li>РЈ РІРёРїР°РґРєСѓ РІРёРіСЂР°С€Сѓ РѕРґРЅРѕРіРѕ Р· РїР°СЂС‚РЅРµСЂС–РІ:</li>
 </ol>
 
 <ul>
 
-  <li>невикористані кнопки блокуються, тобто перестають
-реагувати на клацання;</li>
-  <li>у відповідному написі відображається поновлене
-значення лічильника перемог для гравця;</li>
-  <li>після клацання кнопки «Почати» ігрове поле
-очищається і програма стає готова для нової гри.<br>
+  <li>РЅРµРІРёРєРѕСЂРёСЃС‚Р°РЅС– РєРЅРѕРїРєРё Р±Р»РѕРєСѓСЋС‚СЊСЃСЏ, С‚РѕР±С‚Рѕ РїРµСЂРµСЃС‚Р°СЋС‚СЊ
+СЂРµР°РіСѓРІР°С‚Рё РЅР° РєР»Р°С†Р°РЅРЅСЏ;</li>
+  <li>Сѓ РІС–РґРїРѕРІС–РґРЅРѕРјСѓ РЅР°РїРёСЃС– РІС–РґРѕР±СЂР°Р¶Р°С”С‚СЊСЃСЏ РїРѕРЅРѕРІР»РµРЅРµ
+Р·РЅР°С‡РµРЅРЅСЏ Р»С–С‡РёР»СЊРЅРёРєР° РїРµСЂРµРјРѕРі РґР»СЏ РіСЂР°РІС†СЏ;</li>
+  <li>РїС–СЃР»СЏ РєР»Р°С†Р°РЅРЅСЏ РєРЅРѕРїРєРё В«РџРѕС‡Р°С‚РёВ» С–РіСЂРѕРІРµ РїРѕР»Рµ
+РѕС‡РёС‰Р°С”С‚СЊСЃСЏ С– РїСЂРѕРіСЂР°РјР° СЃС‚Р°С” РіРѕС‚РѕРІР° РґР»СЏ РЅРѕРІРѕС— РіСЂРё.<br>
   </li>
 </ul>
 
-<h3>План розробки</h3>
+<h3>РџР»Р°РЅ СЂРѕР·СЂРѕР±РєРё</h3>
 
 <ol>
 
-  <li>Розробити клас <em>GameButton</em> – нащадок класу <em>Button</em>.</li>
-  <li>Розробити клас <em>Pole</em> – компонент користувача, який,
-зокрема, генерує подію «Хтось виграв».</li>
-  <li>На формі розмістити компонент <em>Pole</em> та інші компоненти і
-забезпечити їх взаємодію.</li>
+  <li>Р РѕР·СЂРѕР±РёС‚Рё РєР»Р°СЃ <em>GameButton</em> вЂ“ РЅР°С‰Р°РґРѕРє РєР»Р°СЃСѓ <em>Button</em>.</li>
+  <li>Р РѕР·СЂРѕР±РёС‚Рё РєР»Р°СЃ <em>Pole</em> вЂ“ РєРѕРјРїРѕРЅРµРЅС‚ РєРѕСЂРёСЃС‚СѓРІР°С‡Р°, СЏРєРёР№,
+Р·РѕРєСЂРµРјР°, РіРµРЅРµСЂСѓС” РїРѕРґС–СЋ В«РҐС‚РѕСЃСЊ РІРёРіСЂР°РІВ».</li>
+  <li>РќР° С„РѕСЂРјС– СЂРѕР·РјС–СЃС‚РёС‚Рё РєРѕРјРїРѕРЅРµРЅС‚ <em>Pole</em> С‚Р° С–РЅС€С– РєРѕРјРїРѕРЅРµРЅС‚Рё С–
+Р·Р°Р±РµР·РїРµС‡РёС‚Рё С—С… РІР·Р°С”РјРѕРґС–СЋ.</li>
 </ol>
 
 <ol>
 
 </ol>
 
-<h3>Приклад програмного коду</h3>
+<h3>РџСЂРёРєР»Р°Рґ РїСЂРѕРіСЂР°РјРЅРѕРіРѕ РєРѕРґСѓ</h3>
 
-1.&nbsp;&nbsp;&nbsp; Клас <em>GameButton</em> – ігрова кнопка.<br>
+1.&nbsp;&nbsp;&nbsp; РљР»Р°СЃ <em>GameButton</em> вЂ“ С–РіСЂРѕРІР° РєРЅРѕРїРєР°.<br>
 
-<p>Розпочнемо з розробки компоненту <em>GameButton</em> (ігрова
-кнопка), 9 екземплярів якого складатимуть поле для гри. Клас <em>GameButton</em>
-буде спадкоємцем класу <em>Button</em> (кнопка), тому що саме
-компонент <em>Button</em> має потрібний для нас базовий набір
-властивостей, методів та подій:</p>
+<p>Р РѕР·РїРѕС‡РЅРµРјРѕ Р· СЂРѕР·СЂРѕР±РєРё РєРѕРјРїРѕРЅРµРЅС‚Сѓ <em>GameButton</em> (С–РіСЂРѕРІР°
+РєРЅРѕРїРєР°), 9 РµРєР·РµРјРїР»СЏСЂС–РІ СЏРєРѕРіРѕ СЃРєР»Р°РґР°С‚РёРјСѓС‚СЊ РїРѕР»Рµ РґР»СЏ РіСЂРё. РљР»Р°СЃ <em>GameButton</em>
+Р±СѓРґРµ СЃРїР°РґРєРѕС”РјС†РµРј РєР»Р°СЃСѓ <em>Button</em> (РєРЅРѕРїРєР°), С‚РѕРјСѓ С‰Рѕ СЃР°РјРµ
+РєРѕРјРїРѕРЅРµРЅС‚ <em>Button</em> РјР°С” РїРѕС‚СЂС–Р±РЅРёР№ РґР»СЏ РЅР°СЃ Р±Р°Р·РѕРІРёР№ РЅР°Р±С–СЂ
+РІР»Р°СЃС‚РёРІРѕСЃС‚РµР№, РјРµС‚РѕРґС–РІ С‚Р° РїРѕРґС–Р№:</p>
 
 <code>&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; class <span style="font-weight: bold;">GameButton</span> : Button<br>
 &nbsp;&nbsp;&nbsp; {</code><br>
 
-<p>Поле <em>Text</em> буде використовуватись для виведення на кнопку
-позначки «Х» або «0». Додамо три поля логічного типу, значення яких
-описуватимуть стан кнопки: <em>IsClear</em>, <em>IsCross</em>, <em>IsZero</em>.
-Їх призначення зрозуміле з таблиці:</p>
+<p>РџРѕР»Рµ <em>Text</em> Р±СѓРґРµ РІРёРєРѕСЂРёСЃС‚РѕРІСѓРІР°С‚РёСЃСЊ РґР»СЏ РІРёРІРµРґРµРЅРЅСЏ РЅР° РєРЅРѕРїРєСѓ
+РїРѕР·РЅР°С‡РєРё В«РҐВ» Р°Р±Рѕ В«0В». Р”РѕРґР°РјРѕ С‚СЂРё РїРѕР»СЏ Р»РѕРіС–С‡РЅРѕРіРѕ С‚РёРїСѓ, Р·РЅР°С‡РµРЅРЅСЏ СЏРєРёС…
+РѕРїРёСЃСѓРІР°С‚РёРјСѓС‚СЊ СЃС‚Р°РЅ РєРЅРѕРїРєРё: <em>IsClear</em>, <em>IsCross</em>, <em>IsZero</em>.
+Р‡С… РїСЂРёР·РЅР°С‡РµРЅРЅСЏ Р·СЂРѕР·СѓРјС–Р»Рµ Р· С‚Р°Р±Р»РёС†С–:</p>
 
 <br>
 
@@ -93,12 +89,12 @@
 
   <tbody>
     <tr>
-      <th colspan="1" rowspan="2" style="vertical-align: top; text-align: center;"><span style="font-size: 10pt; font-family: &quot;Times New Roman&quot;;" lang="UK"></span>Поле<br>
+      <th colspan="1" rowspan="2" style="vertical-align: top; text-align: center;"><span style="font-size: 10pt; font-family: &quot;Times New Roman&quot;;" lang="UK"></span>РџРѕР»Рµ<br>
       </th>
-      <th colspan="2" rowspan="1" style="vertical-align: top; text-align: center;">Про що
-сигналізує?<br>
+      <th colspan="2" rowspan="1" style="vertical-align: top; text-align: center;">РџСЂРѕ С‰Рѕ
+СЃРёРіРЅР°Р»С–Р·СѓС”?<br>
       </th>
-      <th colspan="1" rowspan="2" style="vertical-align: top; text-align: center;">Примітка<br>
+      <th colspan="1" rowspan="2" style="vertical-align: top; text-align: center;">РџСЂРёРјС–С‚РєР°<br>
       </th>
     </tr>
     <tr>
@@ -110,32 +106,32 @@
     <tr>
       <td style="vertical-align: top; text-align: center;"><em>IsClear<br>
       </em> </td>
-      <td style="vertical-align: top;">Кнопка «чиста»<br>
+      <td style="vertical-align: top;">РљРЅРѕРїРєР° В«С‡РёСЃС‚Р°В»<br>
       </td>
-      <td style="vertical-align: top;">На кнопці є позначка<br>
+      <td style="vertical-align: top;">РќР° РєРЅРѕРїС†С– С” РїРѕР·РЅР°С‡РєР°<br>
       </td>
-      <td style="vertical-align: top;">Потрібне для прийняття рішення,
-чи має кнопка реагувати на клацання<br>
+      <td style="vertical-align: top;">РџРѕС‚СЂС–Р±РЅРµ РґР»СЏ РїСЂРёР№РЅСЏС‚С‚СЏ СЂС–С€РµРЅРЅСЏ,
+С‡Рё РјР°С” РєРЅРѕРїРєР° СЂРµР°РіСѓРІР°С‚Рё РЅР° РєР»Р°С†Р°РЅРЅСЏ<br>
       </td>
     </tr>
     <tr>
       <td style="vertical-align: top; text-align: center;"><em>IsCross<br>
       </em> </td>
-      <td style="vertical-align: top;">На кнопці є хрестик<br>
+      <td style="vertical-align: top;">РќР° РєРЅРѕРїС†С– С” С…СЂРµСЃС‚РёРє<br>
       </td>
-      <td style="vertical-align: top;">На кнопці не хрестик<br>
+      <td style="vertical-align: top;">РќР° РєРЅРѕРїС†С– РЅРµ С…СЂРµСЃС‚РёРє<br>
       </td>
-      <td colspan="1" rowspan="2" style="vertical-align: top;">Потрібне
-для аналізу стану ігрового поля після ходу гравця та для вибору
-найкращого ходу комп’ютером<br>
+      <td colspan="1" rowspan="2" style="vertical-align: top;">РџРѕС‚СЂС–Р±РЅРµ
+РґР»СЏ Р°РЅР°Р»С–Р·Сѓ СЃС‚Р°РЅСѓ С–РіСЂРѕРІРѕРіРѕ РїРѕР»СЏ РїС–СЃР»СЏ С…РѕРґСѓ РіСЂР°РІС†СЏ С‚Р° РґР»СЏ РІРёР±РѕСЂСѓ
+РЅР°Р№РєСЂР°С‰РѕРіРѕ С…РѕРґСѓ РєРѕРјРївЂ™СЋС‚РµСЂРѕРј<br>
       </td>
     </tr>
     <tr>
       <td style="vertical-align: top; text-align: center;"><em>IsZero<br>
       </em> </td>
-      <td style="vertical-align: top;">На кнопці є нулик<br>
+      <td style="vertical-align: top;">РќР° РєРЅРѕРїС†С– С” РЅСѓР»РёРє<br>
       </td>
-      <td style="vertical-align: top;">На кнопці не нулик<br>
+      <td style="vertical-align: top;">РќР° РєРЅРѕРїС†С– РЅРµ РЅСѓР»РёРє<br>
       </td>
     </tr>
   </tbody>
@@ -144,19 +140,19 @@
 <br>
 
 <code>public bool <span style="font-weight: bold;">IsClear</span>,
-//прапорець «Кнопка чиста»<br>
+//РїСЂР°РїРѕСЂРµС†СЊ В«РљРЅРѕРїРєР° С‡РёСЃС‚Р°В»<br>
 &nbsp;&nbsp;&nbsp; <span style="font-weight: bold;">IsCross</span>,
-//прапорець «Кнопка з хрестиком»<br>
+//РїСЂР°РїРѕСЂРµС†СЊ В«РљРЅРѕРїРєР° Р· С…СЂРµСЃС‚РёРєРѕРјВ»<br>
 &nbsp;&nbsp;&nbsp; <span style="font-weight: bold;">IsZero</span>;&nbsp;
-//прапорець «Кнопка з нуликом»</code><br>
+//РїСЂР°РїРѕСЂРµС†СЊ В«РљРЅРѕРїРєР° Р· РЅСѓР»РёРєРѕРјВ»</code><br>
 
-<p>Новостворена кнопка не повинна містити позначки (<em>Text="";</em>).
-Також при створенні кнопки треба налаштувати деякі її властивості
-(розмір шрифту, значення згаданих логічних полів). Тому створимо для
-неї конструктор такого вигляду:</p>
+<p>РќРѕРІРѕСЃС‚РІРѕСЂРµРЅР° РєРЅРѕРїРєР° РЅРµ РїРѕРІРёРЅРЅР° РјС–СЃС‚РёС‚Рё РїРѕР·РЅР°С‡РєРё (<em>Text="";</em>).
+РўР°РєРѕР¶ РїСЂРё СЃС‚РІРѕСЂРµРЅРЅС– РєРЅРѕРїРєРё С‚СЂРµР±Р° РЅР°Р»Р°С€С‚СѓРІР°С‚Рё РґРµСЏРєС– С—С— РІР»Р°СЃС‚РёРІРѕСЃС‚С–
+(СЂРѕР·РјС–СЂ С€СЂРёС„С‚Сѓ, Р·РЅР°С‡РµРЅРЅСЏ Р·РіР°РґР°РЅРёС… Р»РѕРіС–С‡РЅРёС… РїРѕР»С–РІ). РўРѕРјСѓ СЃС‚РІРѕСЂРёРјРѕ РґР»СЏ
+РЅРµС— РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ С‚Р°РєРѕРіРѕ РІРёРіР»СЏРґСѓ:</p>
 
 <code>public <span style="font-weight: bold;">GameButton</span>()&nbsp;
-//конструктор<br>
+//РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ<br>
 {<br>
 &nbsp;&nbsp;&nbsp; Text="";<br>
 &nbsp;&nbsp;&nbsp; Font = new Font(Font.Name, 30, Font.Style);<br>
@@ -164,32 +160,32 @@
 &nbsp;&nbsp;&nbsp; IsCross=IsZero=false;<br>
 }</code><br>
 
-<p>Метод <em>SetCross</em> компоненту <em>GameButton</em> призначений
-для того, щоб у процесі гри поставити на кнопці позначкук-хрестик. При
-цьому відповідно мають змінитися поля <em>IsClear</em>, <em>IsCross</em>,
+<p>РњРµС‚РѕРґ <em>SetCross</em> РєРѕРјРїРѕРЅРµРЅС‚Сѓ <em>GameButton</em> РїСЂРёР·РЅР°С‡РµРЅРёР№
+РґР»СЏ С‚РѕРіРѕ, С‰РѕР± Сѓ РїСЂРѕС†РµСЃС– РіСЂРё РїРѕСЃС‚Р°РІРёС‚Рё РЅР° РєРЅРѕРїС†С– РїРѕР·РЅР°С‡РєСѓРє-С…СЂРµСЃС‚РёРє. РџСЂРё
+С†СЊРѕРјСѓ РІС–РґРїРѕРІС–РґРЅРѕ РјР°СЋС‚СЊ Р·РјС–РЅРёС‚РёСЃСЏ РїРѕР»СЏ <em>IsClear</em>, <em>IsCross</em>,
 <em>IsZero</em>:</p>
 
-<code>&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; public void <span style="font-weight: bold;">SetCross</span>()//Метод «Поставити хрестик»<br>
+<code>&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; public void <span style="font-weight: bold;">SetCross</span>()//РњРµС‚РѕРґ В«РџРѕСЃС‚Р°РІРёС‚Рё С…СЂРµСЃС‚РёРєВ»<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; {<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; Text="X"; <br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; IsCross=true;
 IsClear=IsZero=false;<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }</code><br>
 
-<p>Аналогічно напишемо й метод <em>SetNull</em> для встановлення
-нулика:</p>
+<p>РђРЅР°Р»РѕРіС–С‡РЅРѕ РЅР°РїРёС€РµРјРѕ Р№ РјРµС‚РѕРґ <em>SetNull</em> РґР»СЏ РІСЃС‚Р°РЅРѕРІР»РµРЅРЅСЏ
+РЅСѓР»РёРєР°:</p>
 
-<code>&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; public void <span style="font-weight: bold;">SetNull</span>()//Метод «Поставити нулик»<br>
+<code>&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; public void <span style="font-weight: bold;">SetNull</span>()//РњРµС‚РѕРґ В«РџРѕСЃС‚Р°РІРёС‚Рё РЅСѓР»РёРєВ»<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; {<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; Text="O";<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
 IsClear=IsCross=false; IsZero=true;<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }</code><br>
 
-<p>Для початку нової гри потрібно буде стирати позначки з кнопок, тому
-додамо метод <em>SetClear</em>:</p>
+<p>Р”Р»СЏ РїРѕС‡Р°С‚РєСѓ РЅРѕРІРѕС— РіСЂРё РїРѕС‚СЂС–Р±РЅРѕ Р±СѓРґРµ СЃС‚РёСЂР°С‚Рё РїРѕР·РЅР°С‡РєРё Р· РєРЅРѕРїРѕРє, С‚РѕРјСѓ
+РґРѕРґР°РјРѕ РјРµС‚РѕРґ <em>SetClear</em>:</p>
 
-<code>&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; public void <span style="font-weight: bold;">SetClear</span>()//Метод «Зробити чистою»<br>
+<code>&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; public void <span style="font-weight: bold;">SetClear</span>()//РњРµС‚РѕРґ В«Р—СЂРѕР±РёС‚Рё С‡РёСЃС‚РѕСЋВ»<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; {<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; Text="";<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; IsClear=true;
@@ -197,18 +193,18 @@ IsCross=IsZero=false;<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
 &nbsp;&nbsp;&nbsp; }</code><br>
 
-<p>2.&nbsp;&nbsp;&nbsp; Клас <em>Pole</em> – ігрове поле з 9 кнопок.</p>
+<p>2.&nbsp;&nbsp;&nbsp; РљР»Р°СЃ <em>Pole</em> вЂ“ С–РіСЂРѕРІРµ РїРѕР»Рµ Р· 9 РєРЅРѕРїРѕРє.</p>
 
 <code>public partial class <span style="font-weight: bold;">Pole</span>
 : UserControl<br>
 {<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; <span style="font-weight: bold;">GameButton</span>[,]
-P = new GameButton [3,3];&nbsp;&nbsp; //Ігрове поле з кнопок<br>
-&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; public event <span style="font-weight: bold;">FinishEventHandler</span> <span style="font-weight: bold;">OnFinish</span>; //Подія "Хтось виграв"<br>
+P = new GameButton [3,3];&nbsp;&nbsp; //Р†РіСЂРѕРІРµ РїРѕР»Рµ Р· РєРЅРѕРїРѕРє<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; public event <span style="font-weight: bold;">FinishEventHandler</span> <span style="font-weight: bold;">OnFinish</span>; //РџРѕРґС–СЏ "РҐС‚РѕСЃСЊ РІРёРіСЂР°РІ"<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; bool
-active=true;&nbsp;&nbsp;&nbsp; //Прапорець "Чи реагувати на кнопки?"<br>
+active=true;&nbsp;&nbsp;&nbsp; //РџСЂР°РїРѕСЂРµС†СЊ "Р§Рё СЂРµР°РіСѓРІР°С‚Рё РЅР° РєРЅРѕРїРєРё?"<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; int Moves=0;&nbsp;&nbsp;&nbsp;
-//Лічильник ходів на випадок "нічиєї"<br>
+//Р›С–С‡РёР»СЊРЅРёРє С…РѕРґС–РІ РЅР° РІРёРїР°РґРѕРє "РЅС–С‡РёС”С—"<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; <br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; public <span style="font-weight: bold;">Pole</span>()<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; {<br>
@@ -216,8 +212,8 @@ active=true;&nbsp;&nbsp;&nbsp; //Прапорець "Чи реагувати на кнопки?"<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; this.ClientSizeChanged +=new
 EventHandler(PoleClientSizeChanged);<br>
 <br>
-&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; //Створення
-кнопок<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; //РЎС‚РІРѕСЂРµРЅРЅСЏ
+РєРЅРѕРїРѕРє<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; for (int r=0;
 r&lt;3; r++)<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
@@ -232,10 +228,10 @@ r&lt;3; r++)<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
 <br>
-&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; void <span style="font-weight: bold;">Control</span>() //перевірка, чи раптом
-хтось не виграв. Якщо виграв <br>
-&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; //- генерується подія OnFinish і
-передається символ-переможець<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; void <span style="font-weight: bold;">Control</span>() //РїРµСЂРµРІС–СЂРєР°, С‡Рё СЂР°РїС‚РѕРј
+С…С‚РѕСЃСЊ РЅРµ РІРёРіСЂР°РІ. РЇРєС‰Рѕ РІРёРіСЂР°РІ <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; //- РіРµРЅРµСЂСѓС”С‚СЊСЃСЏ РїРѕРґС–СЏ OnFinish С–
+РїРµСЂРµРґР°С”С‚СЊСЃСЏ СЃРёРјРІРѕР»-РїРµСЂРµРјРѕР¶РµС†СЊ<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; {<br>
 if ( P[0,0].IsCross &amp;&amp; P[0,1].IsCross &amp;&amp; P[0,2].IsCross
 || P[1,0].IsCross &amp;&amp; P[1,1].IsCross &amp;&amp; P[1,2].IsCross
@@ -266,8 +262,8 @@ P[0,2].IsZero &amp;&amp; P[1,1].IsZero &amp;&amp; P[2,0].IsZero)<br>
 void <span style="font-weight: bold;">PoleClientSizeChanged</span>(object
 sender, EventArgs e)<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; {<br>
-&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; //Підгонка розмірів та розміщення
-кнопок на полі<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; //РџС–РґРіРѕРЅРєР° СЂРѕР·РјС–СЂС–РІ С‚Р° СЂРѕР·РјС–С‰РµРЅРЅСЏ
+РєРЅРѕРїРѕРє РЅР° РїРѕР»С–<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; for (int r=0;
 r&lt;3; r++)<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
@@ -285,7 +281,7 @@ r&lt;3; r++)<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
 <br>
 public void <span style="font-weight: bold;">Clear</span>()
-//Підготовка до нової партії<br>
+//РџС–РґРіРѕС‚РѕРІРєР° РґРѕ РЅРѕРІРѕС— РїР°СЂС‚С–С—<br>
 {<br>
 &nbsp;&nbsp;&nbsp; for (int r=0; r&lt;3; r++)<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; for (int c=0; c&lt;3; c++)<br>
@@ -298,38 +294,38 @@ void <span style="font-weight: bold;">GameButtonClick</span>(object
 sender, EventArgs e)<br>
 {<br>
 &nbsp;&nbsp;&nbsp; if ((sender as GameButton).IsClear)<br>
-&nbsp;&nbsp;&nbsp; if (active) //Якщо партія не закінчена<br>
+&nbsp;&nbsp;&nbsp; if (active) //РЇРєС‰Рѕ РїР°СЂС‚С–СЏ РЅРµ Р·Р°РєС–РЅС‡РµРЅР°<br>
 &nbsp;&nbsp;&nbsp; {<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; (sender as
-GameButton).SetCross(); //ставимо на <br>
+GameButton).SetCross(); //СЃС‚Р°РІРёРјРѕ РЅР° <br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
-&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; //кнопці хрестик<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; //РєРЅРѕРїС†С– С…СЂРµСЃС‚РёРє<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; Control();
-//Перевірити, чи не переміг <br>
+//РџРµСЂРµРІС–СЂРёС‚Рё, С‡Рё РЅРµ РїРµСЂРµРјС–Рі <br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
-&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; //той, хто
-клацав<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; //С‚РѕР№, С…С‚Рѕ
+РєР»Р°С†Р°РІ<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; if
-(++Moves&gt;8) active=false;//Якщо останній <br>
+(++Moves&gt;8) active=false;//РЇРєС‰Рѕ РѕСЃС‚Р°РЅРЅС–Р№ <br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
-&nbsp;&nbsp;&nbsp; //хід - блокуємо поле<br>
+&nbsp;&nbsp;&nbsp; //С…С–Рґ - Р±Р»РѕРєСѓС”РјРѕ РїРѕР»Рµ<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; if (active)
-&nbsp;&nbsp;&nbsp; //Якщо потрібна відповідь <br>
+&nbsp;&nbsp;&nbsp; //РЇРєС‰Рѕ РїРѕС‚СЂС–Р±РЅР° РІС–РґРїРѕРІС–РґСЊ <br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
-&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; //комп'ютера<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; //РєРѕРјРї'СЋС‚РµСЂР°<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; { int kh=0,
 nr=0, ns=0;<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
-&nbsp;&nbsp;&nbsp; //Пошук виграшного ходу для нуликів<br>
+&nbsp;&nbsp;&nbsp; //РџРѕС€СѓРє РІРёРіСЂР°С€РЅРѕРіРѕ С…РѕРґСѓ РґР»СЏ РЅСѓР»РёРєС–РІ<br>
 &nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; for (int r=0; r&lt;3; r++)<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; for (int s=0;
 s&lt;3; s++)<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp; if (P[r,s].IsClear)<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
-&nbsp;&nbsp;&nbsp; { //перевірка у стовпці<br>
+&nbsp;&nbsp;&nbsp; { //РїРµСЂРµРІС–СЂРєР° Сѓ СЃС‚РѕРІРїС†С–<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp; if (kh!=2) <br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
@@ -347,7 +343,7 @@ if (kh==2) { ns=s; nr=r; }<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;
-//перевірка у рядку<br>
+//РїРµСЂРµРІС–СЂРєР° Сѓ СЂСЏРґРєСѓ<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp; if (kh!=2) <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
@@ -365,7 +361,7 @@ if (kh==2) { ns=s; nr=r; } <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp; }<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
-&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; //перевірка у діагоналі 1<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; //РїРµСЂРµРІС–СЂРєР° Сѓ РґС–Р°РіРѕРЅР°Р»С– 1<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp; if ((kh!=2) &amp;&amp; (r==s)) <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
@@ -384,7 +380,7 @@ if (kh==2) { ns=s; nr=r; } <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp; }<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
-&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; //перевірка у діагоналі 2<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; //РїРµСЂРµРІС–СЂРєР° Сѓ РґС–Р°РіРѕРЅР°Р»С– 2<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp; if ((kh!=2) &amp;&amp; (r==2-s)) <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
@@ -402,8 +398,8 @@ if (kh==2) { ns=s; nr=r; } <br>
 &nbsp;&nbsp;&nbsp; }<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp; }<br>
-if (kh!=2) //Якщо нулики не виграють цим ходом, то<br>
-//пошук виграшного ходу хрестиків, щоб не програти<br>
+if (kh!=2) //РЇРєС‰Рѕ РЅСѓР»РёРєРё РЅРµ РІРёРіСЂР°СЋС‚СЊ С†РёРј С…РѕРґРѕРј, С‚Рѕ<br>
+//РїРѕС€СѓРє РІРёРіСЂР°С€РЅРѕРіРѕ С…РѕРґСѓ С…СЂРµСЃС‚РёРєС–РІ, С‰РѕР± РЅРµ РїСЂРѕРіСЂР°С‚Рё<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; for (int r=0; r&lt;3; r++)<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
@@ -412,8 +408,8 @@ if (kh!=2) //Якщо нулики не виграють цим ходом, то<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; if
 (P[r,s].IsClear)<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
-&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; { //перевірка
-у стовпці<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; { //РїРµСЂРµРІС–СЂРєР°
+Сѓ СЃС‚РѕРІРїС†С–<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; if (kh!=2) <br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
@@ -435,7 +431,7 @@ if (kh==2) { ns=s; nr=r; } <br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;
-//перевірка у рядку<br>
+//РїРµСЂРµРІС–СЂРєР° Сѓ СЂСЏРґРєСѓ<br>
 &nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; if (kh!=2) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
@@ -454,7 +450,7 @@ if (kh==2) { ns=s; nr=r; } <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
-&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; //перевірка у діагоналі 1<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; //РїРµСЂРµРІС–СЂРєР° Сѓ РґС–Р°РіРѕРЅР°Р»С– 1<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; if ((kh!=2) &amp;&amp; (r==s)) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
@@ -474,7 +470,7 @@ if (kh==2) { ns=s; nr=r;} <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
-&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; //перевірка у діагоналі 2<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; //РїРµСЂРµРІС–СЂРєР° Сѓ РґС–Р°РіРѕРЅР°Р»С– 2<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; if ((kh!=2) &amp;&amp; (r==2-s)) <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
@@ -493,11 +489,11 @@ if (kh==2) { ns=s; nr=r; } <br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
-&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; if (kh!=2)&nbsp; //якщо немає
-виграшного ходу і<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; if (kh!=2)&nbsp; //СЏРєС‰Рѕ РЅРµРјР°С”
+РІРёРіСЂР°С€РЅРѕРіРѕ С…РѕРґСѓ С–<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
-&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; //загрози
-програшу – випадковий хід<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; //Р·Р°РіСЂРѕР·Рё
+РїСЂРѕРіСЂР°С€Сѓ вЂ“ РІРёРїР°РґРєРѕРІРёР№ С…С–Рґ<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp; {<br>
 &nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; Random RN = new Random();<br>
@@ -516,22 +512,22 @@ while (!P[nr,ns].IsClear);<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp; }<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
-&nbsp;&nbsp;&nbsp; }//Кінець GameButtonClick<br>
-}//Кінець Pole</code><br>
+&nbsp;&nbsp;&nbsp; }//РљС–РЅРµС†СЊ GameButtonClick<br>
+}//РљС–РЅРµС†СЊ Pole</code><br>
 
-<p>3.&nbsp;&nbsp;&nbsp; Програмний код головної форми програми (на
-доповнення до згенерованого автоматично)</p>
+<p>3.&nbsp;&nbsp;&nbsp; РџСЂРѕРіСЂР°РјРЅРёР№ РєРѕРґ РіРѕР»РѕРІРЅРѕС— С„РѕСЂРјРё РїСЂРѕРіСЂР°РјРё (РЅР°
+РґРѕРїРѕРІРЅРµРЅРЅСЏ РґРѕ Р·РіРµРЅРµСЂРѕРІР°РЅРѕРіРѕ Р°РІС‚РѕРјР°С‚РёС‡РЅРѕ)</p>
 
-<code>&nbsp;&nbsp;&nbsp; int CrossCount=0, ZeroCount=0; //Лічильники
-перемог<br>
+<code>&nbsp;&nbsp;&nbsp; int CrossCount=0, ZeroCount=0; //Р›С–С‡РёР»СЊРЅРёРєРё
+РїРµСЂРµРјРѕРі<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; <br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; public MainForm()<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; {<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
 InitializeComponent();<br>
 <br>
-&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; //додаємо
-обробник для події OnFinish<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; //РґРѕРґР°С”РјРѕ
+РѕР±СЂРѕР±РЅРёРє РґР»СЏ РїРѕРґС–С— OnFinish<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; pole1.OnFinish
 += new FinishEventHandler (Finish);<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
@@ -553,42 +549,42 @@ EventArgs e)<br>
 &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
 &nbsp;&nbsp;&nbsp; }</code><br>
 
-<h3>Завдання для вдосконалення проекту</h3>
+<h3>Р—Р°РІРґР°РЅРЅСЏ РґР»СЏ РІРґРѕСЃРєРѕРЅР°Р»РµРЅРЅСЏ РїСЂРѕРµРєС‚Сѓ</h3>
 
 <ol>
 
-  <li>Ім'я та результат того, хто має більше перемог, виділяти червоним
-жирним.</li>
-  <li>Зробити хрестики зеленими, а нулики червоними.</li>
-  <li>Після початку партії кнопка "Почати" стає недоступною до кінця
-партії.</li>
-  <li>Коли перемагає людина, напис "Почати" на кнопці змінюється на
-"Вітаю!" (червоним кольором), а після клацання - знову стає "Почати"
-(чорним кольором).</li>
-  <li>Підраховувати і виводити кількість нічиїх.</li>
-  <li>При клацанні кнопки, що вже позначена генерувати якийсь звук.</li>
-  <li>Забезпечити введення імені людини-гравця та відображення його
-замість слова «ЛЮДИНА».</li>
-  <li>Забезпечити три рівні "майстерності" гри комп'ютера: <br>
-  -&nbsp;&nbsp; &nbsp;початківець (ходить випадково), <br>
-  -&nbsp;&nbsp; &nbsp;кандидат (не пропускає своїх виграшних ходів)<br>
-  -&nbsp;&nbsp; &nbsp;експерт (не пропускає своїх виграшних ходів
-і, по можливості, заважає виграти людині).</li>
-  <li>Підсвічувати лінію знаків, яка призвела до перемоги.</li>
-  <li>Замість символів «Х» та «О» виводити на кнопці графічні
-зображення хрестика та нулика.</li>
-  <li>Забезпечити людині можливість вибору, чим грати (хрестиками чи
-нуликами).</li>
-  <li>Забезпечити можливість вибору, хто ходитиме першим (у всіх
-партіях): комп’ютер чи людина.</li>
-  <li>Забезпечити можливість вибору, хто ходитиме першим: у першій
-партії і при нічиїй – комп’ютер чи людина, а в наступних – переможець
-попередньої партії, чи переможений.<br>
+  <li>Р†Рј'СЏ С‚Р° СЂРµР·СѓР»СЊС‚Р°С‚ С‚РѕРіРѕ, С…С‚Рѕ РјР°С” Р±С–Р»СЊС€Рµ РїРµСЂРµРјРѕРі, РІРёРґС–Р»СЏС‚Рё С‡РµСЂРІРѕРЅРёРј
+Р¶РёСЂРЅРёРј.</li>
+  <li>Р—СЂРѕР±РёС‚Рё С…СЂРµСЃС‚РёРєРё Р·РµР»РµРЅРёРјРё, Р° РЅСѓР»РёРєРё С‡РµСЂРІРѕРЅРёРјРё.</li>
+  <li>РџС–СЃР»СЏ РїРѕС‡Р°С‚РєСѓ РїР°СЂС‚С–С— РєРЅРѕРїРєР° "РџРѕС‡Р°С‚Рё" СЃС‚Р°С” РЅРµРґРѕСЃС‚СѓРїРЅРѕСЋ РґРѕ РєС–РЅС†СЏ
+РїР°СЂС‚С–С—.</li>
+  <li>РљРѕР»Рё РїРµСЂРµРјР°РіР°С” Р»СЋРґРёРЅР°, РЅР°РїРёСЃ "РџРѕС‡Р°С‚Рё" РЅР° РєРЅРѕРїС†С– Р·РјС–РЅСЋС”С‚СЊСЃСЏ РЅР°
+"Р’С–С‚Р°СЋ!" (С‡РµСЂРІРѕРЅРёРј РєРѕР»СЊРѕСЂРѕРј), Р° РїС–СЃР»СЏ РєР»Р°С†Р°РЅРЅСЏ - Р·РЅРѕРІСѓ СЃС‚Р°С” "РџРѕС‡Р°С‚Рё"
+(С‡РѕСЂРЅРёРј РєРѕР»СЊРѕСЂРѕРј).</li>
+  <li>РџС–РґСЂР°С…РѕРІСѓРІР°С‚Рё С– РІРёРІРѕРґРёС‚Рё РєС–Р»СЊРєС–СЃС‚СЊ РЅС–С‡РёС—С….</li>
+  <li>РџСЂРё РєР»Р°С†Р°РЅРЅС– РєРЅРѕРїРєРё, С‰Рѕ РІР¶Рµ РїРѕР·РЅР°С‡РµРЅР° РіРµРЅРµСЂСѓРІР°С‚Рё СЏРєРёР№СЃСЊ Р·РІСѓРє.</li>
+  <li>Р—Р°Р±РµР·РїРµС‡РёС‚Рё РІРІРµРґРµРЅРЅСЏ С–РјРµРЅС– Р»СЋРґРёРЅРё-РіСЂР°РІС†СЏ С‚Р° РІС–РґРѕР±СЂР°Р¶РµРЅРЅСЏ Р№РѕРіРѕ
+Р·Р°РјС–СЃС‚СЊ СЃР»РѕРІР° В«Р›Р®Р”РРќРђВ».</li>
+  <li>Р—Р°Р±РµР·РїРµС‡РёС‚Рё С‚СЂРё СЂС–РІРЅС– "РјР°Р№СЃС‚РµСЂРЅРѕСЃС‚С–" РіСЂРё РєРѕРјРї'СЋС‚РµСЂР°: <br>
+  -&nbsp;&nbsp; &nbsp;РїРѕС‡Р°С‚РєС–РІРµС†СЊ (С…РѕРґРёС‚СЊ РІРёРїР°РґРєРѕРІРѕ), <br>
+  -&nbsp;&nbsp; &nbsp;РєР°РЅРґРёРґР°С‚ (РЅРµ РїСЂРѕРїСѓСЃРєР°С” СЃРІРѕС—С… РІРёРіСЂР°С€РЅРёС… С…РѕРґС–РІ)<br>
+  -&nbsp;&nbsp; &nbsp;РµРєСЃРїРµСЂС‚ (РЅРµ РїСЂРѕРїСѓСЃРєР°С” СЃРІРѕС—С… РІРёРіСЂР°С€РЅРёС… С…РѕРґС–РІ
+С–, РїРѕ РјРѕР¶Р»РёРІРѕСЃС‚С–, Р·Р°РІР°Р¶Р°С” РІРёРіСЂР°С‚Рё Р»СЋРґРёРЅС–).</li>
+  <li>РџС–РґСЃРІС–С‡СѓРІР°С‚Рё Р»С–РЅС–СЋ Р·РЅР°РєС–РІ, СЏРєР° РїСЂРёР·РІРµР»Р° РґРѕ РїРµСЂРµРјРѕРіРё.</li>
+  <li>Р—Р°РјС–СЃС‚СЊ СЃРёРјРІРѕР»С–РІ В«РҐВ» С‚Р° В«РћВ» РІРёРІРѕРґРёС‚Рё РЅР° РєРЅРѕРїС†С– РіСЂР°С„С–С‡РЅС–
+Р·РѕР±СЂР°Р¶РµРЅРЅСЏ С…СЂРµСЃС‚РёРєР° С‚Р° РЅСѓР»РёРєР°.</li>
+  <li>Р—Р°Р±РµР·РїРµС‡РёС‚Рё Р»СЋРґРёРЅС– РјРѕР¶Р»РёРІС–СЃС‚СЊ РІРёР±РѕСЂСѓ, С‡РёРј РіСЂР°С‚Рё (С…СЂРµСЃС‚РёРєР°РјРё С‡Рё
+РЅСѓР»РёРєР°РјРё).</li>
+  <li>Р—Р°Р±РµР·РїРµС‡РёС‚Рё РјРѕР¶Р»РёРІС–СЃС‚СЊ РІРёР±РѕСЂСѓ, С…С‚Рѕ С…РѕРґРёС‚РёРјРµ РїРµСЂС€РёРј (Сѓ РІСЃС–С…
+РїР°СЂС‚С–СЏС…): РєРѕРјРївЂ™СЋС‚РµСЂ С‡Рё Р»СЋРґРёРЅР°.</li>
+  <li>Р—Р°Р±РµР·РїРµС‡РёС‚Рё РјРѕР¶Р»РёРІС–СЃС‚СЊ РІРёР±РѕСЂСѓ, С…С‚Рѕ С…РѕРґРёС‚РёРјРµ РїРµСЂС€РёРј: Сѓ РїРµСЂС€С–Р№
+РїР°СЂС‚С–С— С– РїСЂРё РЅС–С‡РёС—Р№ вЂ“ РєРѕРјРївЂ™СЋС‚РµСЂ С‡Рё Р»СЋРґРёРЅР°, Р° РІ РЅР°СЃС‚СѓРїРЅРёС… вЂ“ РїРµСЂРµРјРѕР¶РµС†СЊ
+РїРѕРїРµСЂРµРґРЅСЊРѕС— РїР°СЂС‚С–С—, С‡Рё РїРµСЂРµРјРѕР¶РµРЅРёР№.<br>
 
 </li>
 </ol>
-<h3>Завдання для самостійної розробки</h3>
-<p>Розробити програму, що імітує головоломку «15».</p>
+<h3>Р—Р°РІРґР°РЅРЅСЏ РґР»СЏ СЃР°РјРѕСЃС‚С–Р№РЅРѕС— СЂРѕР·СЂРѕР±РєРё</h3>
+<p>Р РѕР·СЂРѕР±РёС‚Рё РїСЂРѕРіСЂР°РјСѓ, С‰Рѕ С–РјС–С‚СѓС” РіРѕР»РѕРІРѕР»РѕРјРєСѓ В«15В».</p>
 
 <br>
 
